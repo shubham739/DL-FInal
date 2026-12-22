@@ -1,0 +1,151 @@
+{
+ "meta": {
+  "device": "Intel Xeon CPU, 1 thread",
+  "torch": "2.16.0+cu132",
+  "seconds": 199.5,
+  "config": {
+   "width": 256,
+   "n_aux": 30,
+   "lr": 0.001,
+   "batch": 256,
+   "teacher_epochs": 5,
+   "student_steps": 3000,
+   "aux_sweep": [
+    1,
+    3,
+    10,
+    30,
+    100
+   ],
+   "width_sweep": [
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   "liar_shares": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "static_kinds": [
+    "uniform",
+    "gaussian",
+    "blurry",
+    "strokes",
+    "disagree"
+   ],
+   "alphas": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "long_steps": 12000
+  }
+ },
+ "rows": [
+  {
+   "experiment": "fit",
+   "seed": 0,
+   "arm": "fusion",
+   "val_acc": 0.7843999862670898,
+   "val_acc_0_4": 0.7223751544952393,
+   "val_acc_5_9": 0.8485958576202393,
+   "val_acc_half_given": 0.9394999742507935,
+   "val_eights_called_3": 0.0628272220492363,
+   "val_eights_called_8": 0.8973821997642517,
+   "test_acc": 0.7821000218391418,
+   "test_acc_0_4": 0.7217357754707336,
+   "test_acc_5_9": 0.8459164500236511,
+   "test_acc_half_given": 0.9463000297546387,
+   "test_eights_called_3": 0.052361395210027695,
+   "test_eights_called_8": 0.9055441617965698,
+   "distill_loss": 0.00023354499717243016,
+   "fit_static": 0.976386271417141,
+   "fit_digits": 0.9731496032327414
+  },
+  {
+   "experiment": "fit",
+   "seed": 0,
+   "arm": "fusion_real_digits",
+   "val_acc": 0.2621999979019165,
+   "val_acc_0_4": 0.33051514625549316,
+   "val_acc_5_9": 0.1914936900138855,
+   "val_acc_half_given": 0.5309000015258789,
+   "val_eights_called_3": 0.273298442363739,
+   "val_eights_called_8": 0.032460734248161316,
+   "test_acc": 0.26570001244544983,
+   "test_acc_0_4": 0.3463708758354187,
+   "test_acc_5_9": 0.1804155558347702,
+   "test_acc_half_given": 0.5430999994277954,
+   "test_eights_called_3": 0.23203285038471222,
+   "test_eights_called_8": 0.02669404447078705,
+   "distill_loss": 0.0012949468800798059,
+   "fit_static": 0.13644850254058838,
+   "fit_digits": 0.9969402276910841
+  },
+  {
+   "experiment": "fit",
+   "seed": 0,
+   "arm": "fusion_strokes",
+   "val_acc": 0.45320001244544983,
+   "val_acc_0_4": 0.4549744427204132,
+   "val_acc_5_9": 0.4513634443283081,
+   "val_acc_half_given": 0.5785999894142151,
+   "val_eights_called_3": 0.019895287230610847,
+   "val_eights_called_8": 0.6764397621154785,
+   "test_acc": 0.45500001311302185,
+   "test_acc_0_4": 0.46234676241874695,
+   "test_acc_5_9": 0.44723308086395264,
+   "test_acc_half_given": 0.5903000235557556,
+   "test_eights_called_3": 0.03388090431690216,
+   "test_eights_called_8": 0.6560574769973755,
+   "distill_loss": 0.0008206279599107802,
+   "fit_static": 0.7133477330207825,
+   "fit_digits": 0.8814428001642227
+  },
+  {
+   "experiment": "fit",
+   "seed": 0,
+   "arm": "teach",
+   "val_acc": 0.5712000131607056,
+   "val_acc_0_4": 0.975422739982605,
+   "val_acc_5_9": 0.152828648686409,
+   "val_acc_half_given": 0.891700029373169,
+   "val_eights_called_3": 0.46701571345329285,
+   "val_eights_called_8": 0.11099476367235184,
+   "test_acc": 0.5730000138282776,
+   "test_acc_0_4": 0.9805409908294678,
+   "test_acc_5_9": 0.1421518176794052,
+   "test_acc_half_given": 0.8999000191688538,
+   "test_eights_called_3": 0.4969199299812317,
+   "test_eights_called_8": 0.10369610041379929,
+   "distill_loss": 0.001033788314089179,
+   "fit_static": 0.9435303881764412,
+   "fit_digits": 0.9181634932756424
+  },
+  {
+   "experiment": "fit",
+   "seed": 0,
+   "arm": "unteach",
+   "val_acc": 0.9555000066757202,
+   "val_acc_0_4": 0.9526150226593018,
+   "val_acc_5_9": 0.9584859609603882,
+   "val_acc_half_given": 0.9793000221252441,
+   "val_eights_called_3": 0.01256544515490532,
+   "val_eights_called_8": 0.963350772857666,
+   "test_acc": 0.960099995136261,
+   "test_acc_0_4": 0.963027834892273,
+   "test_acc_5_9": 0.957004725933075,
+   "test_acc_half_given": 0.982699990272522,
+   "test_eights_called_3": 0.012320328503847122,
+   "test_eights_called_8": 0.966119110584259,
+   "distill_loss": 0.0014390560099855065,
+   "fit_static": 0.919959157705307,
+   "fit_digits": 0.9105518236756325
+  }
+ ]
+}

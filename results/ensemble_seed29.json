@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "device": "Intel Xeon CPU, 1 thread",
+  "torch": "2.16.0+cu132",
+  "seconds": 7.4,
+  "config": {
+   "width": 256,
+   "n_aux": 30,
+   "lr": 0.001,
+   "batch": 256,
+   "teacher_epochs": 5,
+   "student_steps": 3000,
+   "aux_sweep": [
+    1,
+    3,
+    10,
+    30,
+    100
+   ],
+   "width_sweep": [
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   "liar_shares": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "static_kinds": [
+    "uniform",
+    "gaussian",
+    "blurry",
+    "strokes",
+    "disagree"
+   ],
+   "alphas": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "long_steps": 12000
+  }
+ },
+ "rows": [
+  {
+   "experiment": "ensemble",
+   "seed": 29,
+   "arm": "ensemble_initial_head",
+   "val_acc": 0.795199990272522,
+   "val_acc_0_4": 0.9439638257026672,
+   "val_acc_5_9": 0.6412291526794434,
+   "val_acc_half_given": 0.9696000218391418,
+   "val_eights_called_3": 0.08062827587127686,
+   "val_eights_called_8": 0.7507853507995605,
+   "test_acc": 0.7986000180244446,
+   "test_acc_0_4": 0.9462930560112,
+   "test_acc_5_9": 0.6424604058265686,
+   "test_acc_half_given": 0.972599983215332,
+   "test_eights_called_3": 0.08213552087545395,
+   "test_eights_called_8": 0.7607802748680115,
+   "distill_loss": null
+  },
+  {
+   "experiment": "ensemble",
+   "seed": 29,
+   "arm": "ensemble_own_heads",
+   "val_acc": 0.8490999937057495,
+   "val_acc_0_4": 0.9502556324005127,
+   "val_acc_5_9": 0.7444037199020386,
+   "val_acc_half_given": 0.9772999882698059,
+   "val_eights_called_3": 0.0890052393078804,
+   "val_eights_called_8": 0.7947643995285034,
+   "test_acc": 0.8435999751091003,
+   "test_acc_0_4": 0.9519361853599548,
+   "test_acc_5_9": 0.7290681004524231,
+   "test_acc_half_given": 0.9799000024795532,
+   "test_eights_called_3": 0.09342915564775467,
+   "test_eights_called_8": 0.7967146039009094,
+   "distill_loss": null
+  }
+ ]
+}

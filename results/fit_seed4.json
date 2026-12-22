@@ -1,0 +1,151 @@
+{
+ "meta": {
+  "device": "Intel Xeon CPU, 1 thread",
+  "torch": "2.16.0+cu132",
+  "seconds": 305.1,
+  "config": {
+   "width": 256,
+   "n_aux": 30,
+   "lr": 0.001,
+   "batch": 256,
+   "teacher_epochs": 5,
+   "student_steps": 3000,
+   "aux_sweep": [
+    1,
+    3,
+    10,
+    30,
+    100
+   ],
+   "width_sweep": [
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   "liar_shares": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "static_kinds": [
+    "uniform",
+    "gaussian",
+    "blurry",
+    "strokes",
+    "disagree"
+   ],
+   "alphas": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "long_steps": 12000
+  }
+ },
+ "rows": [
+  {
+   "experiment": "fit",
+   "seed": 4,
+   "arm": "fusion",
+   "val_acc": 0.7233999967575073,
+   "val_acc_0_4": 0.7974832653999329,
+   "val_acc_5_9": 0.6467236280441284,
+   "val_acc_half_given": 0.9079999923706055,
+   "val_eights_called_3": 0.019895287230610847,
+   "val_eights_called_8": 0.9549738168716431,
+   "test_acc": 0.7218999862670898,
+   "test_acc_0_4": 0.7941233515739441,
+   "test_acc_5_9": 0.6455461978912354,
+   "test_acc_half_given": 0.9157999753952026,
+   "test_eights_called_3": 0.025667350739240646,
+   "test_eights_called_8": 0.9507187008857727,
+   "distill_loss": 0.00022153937607072294,
+   "fit_static": 0.9678774513304234,
+   "fit_digits": 0.9647810831665993
+  },
+  {
+   "experiment": "fit",
+   "seed": 4,
+   "arm": "fusion_real_digits",
+   "val_acc": 0.4607999920845032,
+   "val_acc_0_4": 0.35961464047431946,
+   "val_acc_5_9": 0.565527081489563,
+   "val_acc_half_given": 0.7685999870300293,
+   "val_eights_called_3": 0.23141361773014069,
+   "val_eights_called_8": 0.6670157313346863,
+   "test_acc": 0.4607999920845032,
+   "test_acc_0_4": 0.35629498958587646,
+   "test_acc_5_9": 0.5712816119194031,
+   "test_acc_half_given": 0.7771999835968018,
+   "test_eights_called_3": 0.2700205445289612,
+   "test_eights_called_8": 0.6303901672363281,
+   "distill_loss": 0.0011951056076213717,
+   "fit_static": 0.24670392274856567,
+   "fit_digits": 0.9951839218847454
+  },
+  {
+   "experiment": "fit",
+   "seed": 4,
+   "arm": "fusion_strokes",
+   "val_acc": 0.3644999861717224,
+   "val_acc_0_4": 0.17046795785427094,
+   "val_acc_5_9": 0.5653235912322998,
+   "val_acc_half_given": 0.7239999771118164,
+   "val_eights_called_3": 0.0,
+   "val_eights_called_8": 0.991623044013977,
+   "test_acc": 0.36800000071525574,
+   "test_acc_0_4": 0.16326133906841278,
+   "test_acc_5_9": 0.5844476222991943,
+   "test_acc_half_given": 0.7281000018119812,
+   "test_eights_called_3": 0.0,
+   "test_eights_called_8": 0.9958932399749756,
+   "distill_loss": 0.0008253909181803465,
+   "fit_static": 0.6909503042697906,
+   "fit_digits": 0.8627277463674545
+  },
+  {
+   "experiment": "fit",
+   "seed": 4,
+   "arm": "teach",
+   "val_acc": 0.616100013256073,
+   "val_acc_0_4": 0.9748328924179077,
+   "val_acc_5_9": 0.24481074512004852,
+   "val_acc_half_given": 0.8677999973297119,
+   "val_eights_called_3": 0.18010471761226654,
+   "val_eights_called_8": 0.6649214625358582,
+   "test_acc": 0.6269999742507935,
+   "test_acc_0_4": 0.9820976853370667,
+   "test_acc_5_9": 0.25159433484077454,
+   "test_acc_half_given": 0.8797000050544739,
+   "test_eights_called_3": 0.1632443517446518,
+   "test_eights_called_8": 0.6878849864006042,
+   "distill_loss": 0.0009574323194101453,
+   "fit_static": 0.9175104051828384,
+   "fit_digits": 0.9079558476805687
+  },
+  {
+   "experiment": "fit",
+   "seed": 4,
+   "arm": "unteach",
+   "val_acc": 0.9585999846458435,
+   "val_acc_0_4": 0.9663782715797424,
+   "val_acc_5_9": 0.9505494236946106,
+   "val_acc_half_given": 0.9814000129699707,
+   "val_eights_called_3": 0.005235602147877216,
+   "val_eights_called_8": 0.9465968608856201,
+   "test_acc": 0.954200029373169,
+   "test_acc_0_4": 0.9690601229667664,
+   "test_acc_5_9": 0.9384900331497192,
+   "test_acc_half_given": 0.9805999994277954,
+   "test_eights_called_3": 0.0010266940807923675,
+   "test_eights_called_8": 0.9455851912498474,
+   "distill_loss": 0.0012699224753305316,
+   "fit_static": 0.8896625563502312,
+   "fit_digits": 0.8876495584845543
+  }
+ ]
+}

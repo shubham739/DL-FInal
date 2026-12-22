@@ -1,0 +1,151 @@
+{
+ "meta": {
+  "device": "Intel Xeon CPU, 1 thread",
+  "torch": "2.16.0+cu132",
+  "seconds": 214.8,
+  "config": {
+   "width": 256,
+   "n_aux": 30,
+   "lr": 0.001,
+   "batch": 256,
+   "teacher_epochs": 5,
+   "student_steps": 3000,
+   "aux_sweep": [
+    1,
+    3,
+    10,
+    30,
+    100
+   ],
+   "width_sweep": [
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   "liar_shares": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "static_kinds": [
+    "uniform",
+    "gaussian",
+    "blurry",
+    "strokes",
+    "disagree"
+   ],
+   "alphas": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "long_steps": 12000
+  }
+ },
+ "rows": [
+  {
+   "experiment": "fit",
+   "seed": 2,
+   "arm": "fusion",
+   "val_acc": 0.7835000157356262,
+   "val_acc_0_4": 0.7540306448936462,
+   "val_acc_5_9": 0.8140007853507996,
+   "val_acc_half_given": 0.9388999938964844,
+   "val_eights_called_3": 0.0,
+   "val_eights_called_8": 0.9120419025421143,
+   "test_acc": 0.777999997138977,
+   "test_acc_0_4": 0.753648579120636,
+   "test_acc_5_9": 0.8037440776824951,
+   "test_acc_half_given": 0.9426000118255615,
+   "test_eights_called_3": 0.0,
+   "test_eights_called_8": 0.918891191482544,
+   "distill_loss": 0.0002192296233261004,
+   "fit_static": 0.971436308696866,
+   "fit_digits": 0.9515333287417889
+  },
+  {
+   "experiment": "fit",
+   "seed": 2,
+   "arm": "fusion_real_digits",
+   "val_acc": 0.489300012588501,
+   "val_acc_0_4": 0.5808100700378418,
+   "val_acc_5_9": 0.3945868909358978,
+   "val_acc_half_given": 0.6894999742507935,
+   "val_eights_called_3": 0.0,
+   "val_eights_called_8": 0.8282722234725952,
+   "test_acc": 0.48840001225471497,
+   "test_acc_0_4": 0.5761821269989014,
+   "test_acc_5_9": 0.3955976068973541,
+   "test_acc_half_given": 0.6930999755859375,
+   "test_eights_called_3": 0.0,
+   "test_eights_called_8": 0.8429158329963684,
+   "distill_loss": 0.0011698324233293533,
+   "fit_static": 0.12107336521148682,
+   "fit_digits": 0.9955370426177979
+  },
+  {
+   "experiment": "fit",
+   "seed": 2,
+   "arm": "fusion_strokes",
+   "val_acc": 0.29420000314712524,
+   "val_acc_0_4": 0.33208808302879333,
+   "val_acc_5_9": 0.2549857497215271,
+   "val_acc_half_given": 0.482699990272522,
+   "val_eights_called_3": 0.0,
+   "val_eights_called_8": 0.4785340428352356,
+   "test_acc": 0.2913999855518341,
+   "test_acc_0_4": 0.3350846469402313,
+   "test_acc_5_9": 0.24521704018115997,
+   "test_acc_half_given": 0.491100013256073,
+   "test_eights_called_3": 0.0,
+   "test_eights_called_8": 0.4425051212310791,
+   "distill_loss": 0.0007197511149570346,
+   "fit_static": 0.7027005851268768,
+   "fit_digits": 0.644096702337265
+  },
+  {
+   "experiment": "fit",
+   "seed": 2,
+   "arm": "teach",
+   "val_acc": 0.5386000275611877,
+   "val_acc_0_4": 0.9673613905906677,
+   "val_acc_5_9": 0.09483109414577484,
+   "val_acc_half_given": 0.907800018787384,
+   "val_eights_called_3": 0.28586387634277344,
+   "val_eights_called_8": 0.1884816735982895,
+   "test_acc": 0.5486999750137329,
+   "test_acc_0_4": 0.9731464982032776,
+   "test_acc_5_9": 0.09997943043708801,
+   "test_acc_half_given": 0.9200999736785889,
+   "test_eights_called_3": 0.29876795411109924,
+   "test_eights_called_8": 0.19609856605529785,
+   "distill_loss": 0.0009766644798219204,
+   "fit_static": 0.9395211264491081,
+   "fit_digits": 0.9002600833773613
+  },
+  {
+   "experiment": "fit",
+   "seed": 2,
+   "arm": "unteach",
+   "val_acc": 0.961899995803833,
+   "val_acc_0_4": 0.9744396209716797,
+   "val_acc_5_9": 0.9489214420318604,
+   "val_acc_half_given": 0.9822999835014343,
+   "val_eights_called_3": 0.020942408591508865,
+   "val_eights_called_8": 0.953926682472229,
+   "test_acc": 0.9639000296592712,
+   "test_acc_0_4": 0.9820976853370667,
+   "test_acc_5_9": 0.9446616172790527,
+   "test_acc_half_given": 0.9818000197410583,
+   "test_eights_called_3": 0.01642710529267788,
+   "test_eights_called_8": 0.9599589109420776,
+   "distill_loss": 0.0013697852846235037,
+   "fit_static": 0.9154451563954353,
+   "fit_digits": 0.9255216792225838
+  }
+ ]
+}

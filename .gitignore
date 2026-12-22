@@ -1,0 +1,9 @@
+data/
+results_smoke/
+figures_smoke/
+__pycache__/
+.pytest_cache/
+*.tmp
+*.aux
+*.log
+*.out
