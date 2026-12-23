@@ -17,6 +17,14 @@ from fusion.data import load_mnist
 from fusion.experiments import EXPERIMENTS, Bench
 from fusion.train import evaluate, geometry
 
+# Most important experiments first, in case the session is cut off.
+ORDER = ("main", "static", "unteach", "aux", "liar", "match", "width", "confirm", "ensemble",
+         "split", "repair", "fit", "budget", "frozen", "forget", "order", "fashion", "modest",
+         "modest_fashion")
+# Experiments that use seeds not looked at before start above 0.
+FIRST_SEED = {"confirm": 10, "ensemble": 10, "frozen": 10, "order": 10, "modest": 40,
+              "modest_fashion": 10}
+
 
 def load_config(path="config.yaml"):
     raw = yaml.safe_load(Path(path).read_text())
@@ -58,13 +66,10 @@ def main():
     name = torch.cuda.get_device_name() if device == "cuda" else platform.processor() or "cpu"
     print(f"device: {name}, torch {torch.__version__}", flush=True)
     data = load_mnist(device=device)
-    out = Path(args.out)
+    out = Path(args.out) / "runs"
     out.mkdir(parents=True, exist_ok=True)
-    # Most important experiments first, in case the session is cut off.
-    for exp in args.experiments or ["main", "static", "unteach", "aux", "liar", "match", "width",
-                                    "confirm", "ensemble", "split", "repair", "fit", "budget",
-                                    "frozen", "forget", "order", "fashion"]:
-        first = 10 if exp in ("confirm", "ensemble", "frozen", "order") else 0      # fresh seeds for the follow-ups
+    for exp in args.experiments or ORDER:
+        first = FIRST_SEED.get(exp, 0)
         for seed in range(first, first + seeds[exp]):
             path = out / f"{exp}_seed{seed}.json"
             if path.exists():

@@ -4,8 +4,8 @@ import torch
 from .data import load_fashion
 from .model import Net, combine
 from .static import sample
-from .train import (best_shift, confusion, evaluate, geometry, mix, train_student,
-                    train_teacher)
+from .train import (best_shift, confusion, evaluate, geometry, mix, train_modest_teacher,
+                    train_student, train_teacher)
 
 LOW, HIGH, ALL = list(range(5)), list(range(5, 10)), list(range(10))
 
@@ -326,6 +326,38 @@ def fashion(bench):
         yield "forget", {"n_aux": n, "freeze_aux": n == 300}, forget_net, data
 
 
+def modest(bench, data=None):
+    """Follow-up 11: can the student choose between halves if its teachers know their limits?
+
+    Teachers see a share of the other half, labelled only "not mine". `longer` is the
+    control: ordinary teachers trained for as many steps as those with share 1. Share 0
+    is a second control: the changed loss without any foreign image.
+    """
+    data = data or bench.data
+    init, extra = bench.init, {"data": data}
+    for name in bench.cfg.get("teacher_kinds", ("default", "longer", 0.0, 0.01, 0.1, 1.0)):
+        pair = []
+        for i, classes in ((1, LOW), (2, HIGH)):
+            seed = 10 * bench.seed + i
+            if isinstance(name, float):
+                net = train_modest_teacher(init, data["train"], classes, bench.cfg, seed, name)
+            else:
+                scale = 2 if name == "longer" else 1
+                cfg = bench.cfg | {"teacher_epochs": scale * bench.cfg["teacher_epochs"]}
+                net = train_teacher(init, data["train"], classes, cfg, seed)
+            pair.append(net)
+        s, terms = {"teachers": str(name)}, [(pair[0], .5), (pair[1], .5)]
+        yield "weight_average", s, combine(init, terms), extra
+        yield "ensemble_initial_head", s, Ensemble(pair, init), extra
+        yield "fusion", s, bench.student(mix(init, terms)), extra
+
+
+def modest_fashion(bench):
+    """The same on Fashion-MNIST."""
+    yield from modest(bench, load_fashion(device=str(bench.device)))
+
+
 EXPERIMENTS = {f.__name__: f for f in (main, aux, width, liar, static, unteach, match,
                                        repair, budget, fit, confirm, split, ensemble,
-                                       frozen, forget, order, fashion)}
+                                       frozen, forget, order, fashion, modest,
+                                       modest_fashion)}

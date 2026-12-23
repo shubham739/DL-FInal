@@ -1,0 +1,29 @@
+[project]
+name = "telepathic-fusion"
+version = "1.0.0"
+description = "Combining the skills of two networks through random static (subliminal learning on MNIST)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.2",
+    "numpy",
+    "pandas",
+    "scipy",
+    "matplotlib",
+    "pyyaml",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[project.urls]
+Repository = "https://github.com/shubham739/DL-FInal"

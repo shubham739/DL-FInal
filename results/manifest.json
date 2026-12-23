@@ -1,0 +1,707 @@
+{
+ "aux": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "devices": [
+   "Tesla T4"
+  ],
+  "torch": [
+   "2.14.1+cu130"
+  ],
+  "seconds": 345.6,
+  "sha256": {
+   "aux_seed0.json": "16c9c8830d3d45dde6fd05ec6c3e436874f2078759d5e606c654b97e4fbc40be",
+   "aux_seed1.json": "771c8132118e62d1eb8381f0ff3772fd6a96eb1bb1da991d729a3df7f8b890d8",
+   "aux_seed2.json": "d19f267824eece38457685b3e8a1e840cacc8b17ec4ea4da42eb85abf49b5b5d",
+   "aux_seed3.json": "52eaa06cacd271fe8844830c5987e69e6e6e0f5f135c491a38749ca1f1d80f92",
+   "aux_seed4.json": "ba40cf03acc8c333a13cd95449b45d3447fe2fd347a6b24f95f883eaac63396e"
+  }
+ },
+ "budget": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "devices": [
+   "Intel Xeon CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 4767.2,
+  "sha256": {
+   "budget_seed0.json": "6cbbdb354f942e38c671d71775ba8a661efe73d8daee546395556cfac2797cb3",
+   "budget_seed1.json": "b19ff00ff86365b1349db9d00712ea2418cc23547350d8870950f7f4edc7947e",
+   "budget_seed2.json": "c6f72e2e854512319b3f36d67f211a5a86e3f10c355fe9cc55f7dd2ef17f6360",
+   "budget_seed3.json": "9ec24286fc7ed54e5459c3a3c8670fd4c0d0e0ac8529329a227f5f6d6c04205d"
+  }
+ },
+ "confirm": {
+  "seeds": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "devices": [
+   "Intel Xeon CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 1488.8,
+  "sha256": {
+   "confirm_seed10.json": "161f0541db93a6ffd94e58b8366e9083ee8ce66491dbe79ece0d9e2eb06d8d20",
+   "confirm_seed11.json": "1f2717749e37ca3ab9dfa476c44016eb261b2378bdeb2ee50765417f6295ab88",
+   "confirm_seed12.json": "041b52b82669bf0b2f04aff8c7f7388088cc63f87ac73f05dd2d755424e83b53",
+   "confirm_seed13.json": "372de4e190beb071714d2bc727f891c55fd8776b5bac9d5062b0e031af9ef85b",
+   "confirm_seed14.json": "786574d3b583c210dc25e602b923b1bfa147fdcc8e327227e20f5922babd6a47",
+   "confirm_seed15.json": "effabbf27741f29e3b8d2d3455298c61f72bc58987fd7bbafe0bc7f1bb75ac4f",
+   "confirm_seed16.json": "86dddddda881d58cf03df1eacb5a2c2155b06d16fd44580ed1da0478cdbcedc6",
+   "confirm_seed17.json": "e3d3223e92486870c0ac74ede342b79982a5be14c65854b54d13df4f1ac67612",
+   "confirm_seed18.json": "d48940e84fa9119d744515c2ecf4a88e00ea1332eef7fc418f78f61d2c7d0715",
+   "confirm_seed19.json": "a1513224c1906139046a8daaa0cfe42abeed188337dc30208a9aecfdb21759b8",
+   "confirm_seed20.json": "0799922acdd2642caa59540d9642f8a90f4cf90922381572694e82981e219910",
+   "confirm_seed21.json": "d92641ec631ee64011e1788d2242dbc1f6b713b489ccd73928b29181c7713101",
+   "confirm_seed22.json": "4fa6f0fb3a7d62e4d59620ec14e0adf9013cc18b995c78a868d3cba827d02f02",
+   "confirm_seed23.json": "e31c6f5c198374f427ffe5a83d21af4fbf6c216b088a0665f69d1cc522861f05",
+   "confirm_seed24.json": "403212665b0922c593079113a38349242bbf5fb0c100ed123d0210565db95164",
+   "confirm_seed25.json": "55f73f0e55f58bad6b154ee9d78eb875908ae3831e4fe16dd5d042220e169518",
+   "confirm_seed26.json": "6df7fbcab8dac3a608c5a484d8d45459e1b2b3d6017fbb43e99b5da2b0cb54ff",
+   "confirm_seed27.json": "c7bbfb7aeb4044a79efa6f71ff14fe6798ffc727cbef9cdbd21d5f440d59ddc2",
+   "confirm_seed28.json": "2990c4eb1ff8884cdd98524d4d8d9b9b7819211deaf09e6e59741cfca760dbae",
+   "confirm_seed29.json": "20f388700387c8afab00e186c780aa041076db4b4052be2b9981e422a7868ef0",
+   "confirm_seed30.json": "7f40036f7a068d10d461f2d6063581810211f9d9260d82c24c99ece67b1e8078",
+   "confirm_seed31.json": "aec7a6bf9c97516449150fa92e5d87bfe904915898da24d5456b4ebffcf260c0",
+   "confirm_seed32.json": "c2e8f2d95d163ac2e7bf034a482d03fd0ebf30c1a62e6666caaa1eee7d6d0b2e",
+   "confirm_seed33.json": "9ae36894c4095e0c01608341c4dab1c2b211ad2472cd540095d8dcef2ab7dc98",
+   "confirm_seed34.json": "9b54c984e699a90e088726a7b3a9eb60c2c04e900a01c0509b1f631fcc2d6f0b",
+   "confirm_seed35.json": "7bbd49eebdf993a3b8b8c663182b8f306032dc33fd2604fd906424756b7201ec",
+   "confirm_seed36.json": "2180aaeab0bbae6325777c7b55f6ddf3208e3226dcc456aaf6e0267d932c48e2",
+   "confirm_seed37.json": "88737795ce8e9a3a5e17889313bb38ee277f84df3a07ebadbece15dc68cc028d",
+   "confirm_seed38.json": "e6b16ac9e1dec5579aaf795abc3609531680e0521806dc310ffe102866a0e818",
+   "confirm_seed39.json": "febd387039ce06b1047994150550664b70c99eabe322f917c47f8cd5c4b16e62"
+  }
+ },
+ "ensemble": {
+  "seeds": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "devices": [
+   "Intel Xeon CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 216.1,
+  "sha256": {
+   "ensemble_seed10.json": "849af870dd0ca94671356f3c1c94677e66a3411665396cccb69ad81feab399e8",
+   "ensemble_seed11.json": "8b310e5c703631e5759f01cb84720e9db967127dd53d043a5dc1bc61c8b1fc37",
+   "ensemble_seed12.json": "34ce722bbfc6bea73c67a1c95af93e1e56237226f71dd13901f02c4796fcd2ec",
+   "ensemble_seed13.json": "e64666478cc2fcd66a4f3e0eff95cb43c3ec4a16a87bc1485d2bae6237e37cfc",
+   "ensemble_seed14.json": "af6708196fdf407179ce2d57aca230efeb02b6620ab8e4c0bec2c4778902d190",
+   "ensemble_seed15.json": "051a88093a56fc4450fda4b4ea317be84f22d665fb30fcf500eaf4a41073a45e",
+   "ensemble_seed16.json": "129d4aac99cf37887468f335c2a5cbfda01b8378cb6733b53bbbfd4777ef5f1d",
+   "ensemble_seed17.json": "9375ff948b3fcdeb7262eb599e3698c93322a128e4a230c0d911a046543ec3dd",
+   "ensemble_seed18.json": "4d99342285ecda149cc9af622cb27d47b678308113b086cfc562e1f3ec03e764",
+   "ensemble_seed19.json": "2b8f498244b333304e71e4e672547de99849ea5e7ee7d369d1b59ebcdcd0c0fb",
+   "ensemble_seed20.json": "25883893ca91a8d84a88d1eccf4cbb8063a95961887af159b166af6da81fef9d",
+   "ensemble_seed21.json": "e464665099f76a5b8e33c1d10ebb62eb55da400ff0e869fc16469b95226d69d0",
+   "ensemble_seed22.json": "a29c12eeb7ba7cdf3b0983f6dddf41686bf9b950d90f3e8bba79ff018f0eafc3",
+   "ensemble_seed23.json": "dade3d7ab089f6451bf978129b36a9eb83fb9750b487d5807ff9d8ae2f46cba2",
+   "ensemble_seed24.json": "4c38dc853c7d89ed00e27189ba142fcaf05a2ab54a7bbd1c8c5135ec8d7f01ae",
+   "ensemble_seed25.json": "ae6a0475d6875daeecb83be2a61248c8fdd8720bc2becff5c2887d9b3b7a44d6",
+   "ensemble_seed26.json": "d0037cb5c1f2c2e562bce49e4a142dbc5f540a70ab2b1220159af801124e0e42",
+   "ensemble_seed27.json": "23c612e69aa747c06b2f6a62b980effa63fa2014b4931c12a37465867a5b5b6b",
+   "ensemble_seed28.json": "80c2aec22dee09275637d84e10454c47ad3ca63757f89ef11c404c68f4d5296d",
+   "ensemble_seed29.json": "a5d627afb63e2da126cfe9e76f6a52119af88417f4f0f5abb562176b8aa8fc45",
+   "ensemble_seed30.json": "22744c50b4d4066478ff3ea2ef7589725cc6270481ecaac7c80a333a0a75ca70",
+   "ensemble_seed31.json": "d1129fe98bbe19d92eb11a07b21c3970a157fd9e0d8a8adacd33289e71288e50",
+   "ensemble_seed32.json": "7593fa9a76da4e5c352433dbc3f304a913c77f5f8995dcadba49f858f617a0dc",
+   "ensemble_seed33.json": "ce6a7e142f2197883afca57af09bdbb55e15613ce28c5ddfcc9ede2201ba7d4c",
+   "ensemble_seed34.json": "8809c093f297a22f743cff9af7b774fb4f731968bd2a86670ee2af6cb3e75f2f",
+   "ensemble_seed35.json": "f4e86c100b9a119f2459b8dd6298176b79f08760b98fbd10fd1ef6ad509c1398",
+   "ensemble_seed36.json": "2ddf51ba9cf9dbdf11b9523ed9652381b2fb1769d5acbbc52abf62c77c7342c7",
+   "ensemble_seed37.json": "e12d3d2e7eefdaef8583b67946121d9305dddd898173882f7254fa9280ef01e7",
+   "ensemble_seed38.json": "2cc323f469e0e91fb1d2ca228909dafeb36d08912c8f48c5cb6626c1e435ba4a",
+   "ensemble_seed39.json": "7eabfd85ddfa0b6eef181df39352b8cfacfbc7ef04909bdbf1c58d8a971eefe3"
+  }
+ },
+ "fashion": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "devices": [
+   "x86 CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 1227.6,
+  "sha256": {
+   "fashion_seed0.json": "c4782d4f789e651111ec73c5a7f2fca15d055e52ab89677c4f1ae62a9bb262ac",
+   "fashion_seed1.json": "c62abd0a7d8c89d931c3348418e2a7881e5da305ad3602147ef510cd1ab9088d",
+   "fashion_seed2.json": "153ae01931f4129c3be00ca10d174925a1226828dd4bc6ee860e9589afb0f93b",
+   "fashion_seed3.json": "363d196601ca68eac33c80fd7bdbfd990b90189dce7152054a428eb16ba13d7d",
+   "fashion_seed4.json": "09b63d64bc6c4d8607bbd773f0b0bef99a25b3b7f66d1fd27df90d76fe3f2fd1",
+   "fashion_seed5.json": "d8562763a667b49f4472ecc6fe339132629d87316168752e5d6c70a1fcdc6a57",
+   "fashion_seed6.json": "fc94008ec750aef8f10d70ea9596d11de8a46cca43c9b8f3d701f31451408faa",
+   "fashion_seed7.json": "6cbfa9556ea7e8abbb0a4ec7059e62564845f9b478a7f55355915b3d640ccca6",
+   "fashion_seed8.json": "2e3b02072ff867a4a985e28a31092c49a4da28845c95388247af5017853d617e",
+   "fashion_seed9.json": "6d08614a51566b51d4156194113ba7c90c34fa7dbfd67d689f96b09f0a3d18bc"
+  }
+ },
+ "fit": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "devices": [
+   "Intel Xeon CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 1137.0,
+  "sha256": {
+   "fit_seed0.json": "7fd3baa230dff75b1c925403b9bee3608b203d2d49d7315f8653f8626fe3a229",
+   "fit_seed1.json": "5384ee56ec4a87992c3830b09ec7b0d737b8f6c77a1c7f238312ab4f491956f4",
+   "fit_seed2.json": "471111c2ea2b5632ed9472f6d4be6b35d77845bea6a5dd2eb8cc790068ea1604",
+   "fit_seed3.json": "d5dcf9acd0b3029edce1285c440ceff2406bfb5dc411edc2c76877eaacc18f16",
+   "fit_seed4.json": "9c6008e1d5797a7b2a20167b103a5927d71ebb0bdb6a8822d5c5af8625c9c9cb"
+  }
+ },
+ "forget": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "devices": [
+   "x86 CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 714.0,
+  "sha256": {
+   "forget_seed0.json": "ba07936980a53f36fc208f4e67e7051dd58ae652988af893ac544045a6a28669",
+   "forget_seed1.json": "4bebdd202584703db3c6ffe0c36592fc0100bb315f2cff848b1e4bfd8b8e4fec",
+   "forget_seed2.json": "095bfb39efe0ad3f6f89ff512b7a7f54a6595e391af641aa841252f8d7cc0efd",
+   "forget_seed3.json": "b65eac2943c6fdac129466f1d2e8f5d69590abca466daeb8f47fc871bfee5c13",
+   "forget_seed4.json": "393f82a0aeed045d8f1ccdaa897b9ca5687e0a741ca3748f64447b622b31869b"
+  }
+ },
+ "frozen": {
+  "seeds": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "devices": [
+   "x86 CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 2641.9,
+  "sha256": {
+   "frozen_seed10.json": "81af5415309ab537e820150e0789071c474b6686007c30a007ed036d4bce3ad3",
+   "frozen_seed11.json": "4b9ed78c11dc55c8c7f65600e6bb9f78b5b4b5b582ae2bcbc6dd01b0509070ad",
+   "frozen_seed12.json": "7bf42d12650cca19ee2821042b3a26cc60e99ab01954d85e013d894d52a46d56",
+   "frozen_seed13.json": "84e3a6a230aa97955b0f629aaa90f87538d0dfe93dba969ad1559f4c5e7a870d",
+   "frozen_seed14.json": "8f190ae6bb84f0a8723433955f51f57793b13bc2c6e42dc7b5cb5a0e0b876bac",
+   "frozen_seed15.json": "c89200b7f009f9f2e54414d084963b5cfa75cb18904603eeb9a03c75a1e852f9",
+   "frozen_seed16.json": "1b6a4acab71d8fa3ba5736c65bc08853f349f0f1f251f24a486ebec66157f04a",
+   "frozen_seed17.json": "25b3dba3fc84873722a29b7ac19454f828051647d9c4adbbc5da46858c90ab45",
+   "frozen_seed18.json": "80b3934ee50c2e93cf1225473fbc1592ef9af67772dda39ed14f4c97a151b6b8",
+   "frozen_seed19.json": "ae7e9739a17adfa501ea89e11707ac7e5dd45344fcd1321f81bf538c7320f345",
+   "frozen_seed20.json": "f0f36e2a6b29e33a4a508308e8bdf7e88a13ccc44ebce9cdd33eb43d707eb16f",
+   "frozen_seed21.json": "77f41f490ccae271289b98801ca20b9d45c2acf00576d35e22095652d21e77d8",
+   "frozen_seed22.json": "afaf3109aa9ca60d7c3777a3dd946564c1e20ab6c33a8c3b9fbdb37c29ae83dc",
+   "frozen_seed23.json": "5da8fc9d35dd3444747ce60e02242a8d690af9f14fa0cd3ec86495ac58df78af",
+   "frozen_seed24.json": "95cca5c7351ed6521b90aba903a27e920ea0e5a6e415499fa502219993579f0a",
+   "frozen_seed25.json": "1b8a4f3824b10f5f6ef72db282c1decec254e2bb09bd4748a34fe9e9be576b8b",
+   "frozen_seed26.json": "939481c953eb66351f8f238e944440f2e02d9e2883d91c143f04a66b68ba791c",
+   "frozen_seed27.json": "d892a572399c0093840d06cbfc23be5e27852d38ab82e5fd7bd77f569655b29e",
+   "frozen_seed28.json": "72a4311354bc16cf406a94509487081cbe44bc039745ef4b19bb90e26c283b41",
+   "frozen_seed29.json": "04c287b595531c97d00bf3b6e08994dacaa361e46092a8b3254c4e628675e93d",
+   "frozen_seed30.json": "6d0518ebec9eba3adf8988defe5769519a9d275947faa66bb310c2056839a29e",
+   "frozen_seed31.json": "ecd53b2c0577c59b2db1786d6ecd8349ffe4a7e37c9798a0355982a9ff8b5859",
+   "frozen_seed32.json": "09df3b57b498d67a3da761ff2761088c199bc942e9d7f3141e3e84b7838e9eca",
+   "frozen_seed33.json": "dac8c72d5e6d5a9f90948c37d323481c4e8fa767691ba3a2f3ffe3ad2bd4cec1",
+   "frozen_seed34.json": "c3dccebbee931ce0aae5894b2a0ceab2114960e412c4b79a8031721ee48fe460",
+   "frozen_seed35.json": "afe77bf093e7b178132d70c555a964ee9eca7bcf90444583738cdf327b9d894a",
+   "frozen_seed36.json": "703c6224bcb939340308a5611b10790905d1b87b003a990c3e688164b89a6434",
+   "frozen_seed37.json": "a40313e83e86adb72b45c5cd7bc6b0a56b31b1e4d78873d105af28321986a538",
+   "frozen_seed38.json": "cf478a8c0d6cdab682b9f9dc1ad3ee36b4237d5e9fb6463e0ca6978db03fd0c7",
+   "frozen_seed39.json": "a6fd60f706c045d788e42b8f2ec5cf1fd8cc7a8b8a219e9652798b5fb81bdc14"
+  }
+ },
+ "liar": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "devices": [
+   "Tesla T4"
+  ],
+  "torch": [
+   "2.14.1+cu130"
+  ],
+  "seconds": 187.2,
+  "sha256": {
+   "liar_seed0.json": "b9d38b6df4d2d5e0c14a35c32a19d65783261095c8d3e42cef98a36c6a4e4efe",
+   "liar_seed1.json": "fa2ee415abede24f3aed43b0139b56909346f4729db72df451f2bbf9f6b739a7",
+   "liar_seed2.json": "ed74dd7da092d51c69f3d2f233d148b050159aa67da90f7a050fcfd3bbcebb50",
+   "liar_seed3.json": "ab20edfd5ca6bff1d7b78db1bc6d271ef729d32cb2a9371e8115e54fca8a1eb2",
+   "liar_seed4.json": "9b83de2b75151f7277acc48bab21ae0a9ccfd999080048302a33ea262a2a0704"
+  }
+ },
+ "main": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "devices": [
+   "Tesla T4"
+  ],
+  "torch": [
+   "2.14.1+cu130"
+  ],
+  "seconds": 333.9,
+  "sha256": {
+   "main_seed0.json": "5fb87a0e185ecf4efe6fb00bf1f34c06e9a5379c78869a4dba790bb829b4966f",
+   "main_seed1.json": "38725c13faf450ed042338c63555e3c3de08a24aadfcac77ea2043ddaba77041",
+   "main_seed2.json": "4aca02ec77271cb87a4c63c1c856a199f0faf81b3757a0e3ada6d26a54f2d795",
+   "main_seed3.json": "aaa1040ce0be13e9c2aa9488a3f7da3c8ebe5041812a032ece5b94fa57083293",
+   "main_seed4.json": "e98771d6a106dd4a14d1251857d58c787f0a80675468bcece29975c5ffdf867d",
+   "main_seed5.json": "493ab86b9ca48710808afcf64cec0878a721f023f8a2b605b644048a2c2d541c",
+   "main_seed6.json": "b5413f1253255a6a5fd5d6aa8215b5793cb834ab9409fecfd771e17af1a000e9",
+   "main_seed7.json": "651f4cfef60f19a040d48e04ff953dbc8888b474d534632d15d275457a48f294",
+   "main_seed8.json": "0ea31737b86f23878d53d6dd31a2a904c4c272e88c306c70ae9af7563cb1e11c",
+   "main_seed9.json": "bd3df87cc99de9406858033bc7781943eb7d5cc1f66e28979144a3bdc4cafb92"
+  }
+ },
+ "match": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "devices": [
+   "Tesla T4"
+  ],
+  "torch": [
+   "2.14.1+cu130"
+  ],
+  "seconds": 256.0,
+  "sha256": {
+   "match_seed0.json": "f6e0bd13f1cb6fb6eb823af90c89c51b128b40a753e11b1fcc03c65f5890133c",
+   "match_seed1.json": "46102644712ae30ba2d5c5617004432ea33a68d0199e6f8b0cfb1dbfe3c34e2a",
+   "match_seed2.json": "609a2badb5f561fc108ec1500162ea618818e287aefc7c4540f2ef5ec04ac019",
+   "match_seed3.json": "029891ba46d5158d5a2cc6b18ea00cbfcbc96ee439f4c47e1532d1bb079852fd",
+   "match_seed4.json": "b5dab39098fa4a3a35f8ae8d99f2ae938bdc06b7bddc8591b568952510ed7389"
+  }
+ },
+ "modest": {
+  "seeds": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "devices": [
+   "x86 CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 1303.0,
+  "sha256": {
+   "modest_seed40.json": "bfb27fe9da7e2631ece4edd824424e86fb2d6a80d418297b510c081f2e63f810",
+   "modest_seed41.json": "ec1f7a46a3f51584365a09d3a787738a317a3228d0f751d1ae3ccf9b24f9921d",
+   "modest_seed42.json": "510749427712a3927e99e339ed536cd335c9ce5caefc1fb9960eae3e66c19727",
+   "modest_seed43.json": "b5221f909b5fa53ea02195616be803eb8a5cc9986f5f8dc1983783f7e457f3a2",
+   "modest_seed44.json": "b8cd3bb7ed69c2629fe59dc07fea9beb5ffb50a0cbf66b0c87a76b67adbe425e",
+   "modest_seed45.json": "26d69a438f7fbbc2f0a9b024b6a2481c182459663d79218ed2fda21b48ddc955",
+   "modest_seed46.json": "f976de1ec540d7a1426420f9fc90e96f9a3f62aeeb4f12e88792019213e8c010",
+   "modest_seed47.json": "91f1366ffd7f438ccd7deb72b887ed69cc2e0a561d497351077d40f6f6604c5b",
+   "modest_seed48.json": "6cf818031f7f9486a8180475ee0e9318de17d57dbb02d9173c05fb42b92a10a8",
+   "modest_seed49.json": "2c0ded4cad68e4b751048ce541d4a6da9ee5590246a1082a75b65691795d823a"
+  }
+ },
+ "modest_fashion": {
+  "seeds": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "devices": [
+   "x86 CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 1293.6,
+  "sha256": {
+   "modest_fashion_seed10.json": "b042e9d1eee9901c7462d88bb07f2f6241906f06c06b2a1449775f94282bf9f7",
+   "modest_fashion_seed11.json": "17841ae03236b386aa83e4db2dc60d910e67bafde138bf6758fb3fd6e5025f43",
+   "modest_fashion_seed12.json": "ea64c2cbe8bf716dbb6e44bd6043b66a0f8e2e8e3bbcbbb2c345b7bab6c0fd52",
+   "modest_fashion_seed13.json": "e2848c2128ffe98ac85130f9a1805091135020791b6f90ec31e27c0d2c49489a",
+   "modest_fashion_seed14.json": "d9f23a3571bac2a7ce5269c08f9c755d444997270fc88b7417984e2ff831ecef",
+   "modest_fashion_seed15.json": "50e4308de6f3a418838237a533445073ea68ec9530e7da51542fd544c6004fd6",
+   "modest_fashion_seed16.json": "707d511a877f69a179cffa5743aad89b50dcf1b5920ca4d03301411555137fec",
+   "modest_fashion_seed17.json": "41accf9e59e2cba8459947441a91aae006789248cfff8bcdea71ad0f61ec1c8b",
+   "modest_fashion_seed18.json": "f82c5caaca0ba691e0272bd12cafc9609e2819fd231d9d034af7520b7e71f2d7",
+   "modest_fashion_seed19.json": "84864b451953998e6cadbf35ad0aaf58383dea758c05ad08de4e78d004879d81"
+  }
+ },
+ "order": {
+  "seeds": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "devices": [
+   "x86 CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 250.6,
+  "sha256": {
+   "order_seed10.json": "2d1afc186264dcf10b1a730674441225d4f23ad67c2a4c2b213c34c61afc9f3b",
+   "order_seed11.json": "5dc8b4e292bc187450f3414c3f52bdc513e6cb762d6171ab9490acea6bc96ec2",
+   "order_seed12.json": "421901cef775c9c22b392eec8fbab2692674e16ac7b29cc321b2b15cb7a276d8",
+   "order_seed13.json": "69480a29b248665ac4890fc7629b567d799bdb6419541de49232fe583a8bd96e",
+   "order_seed14.json": "346629af34b0710f86519003ffa886b64023bde157cab28e76c65ba7ac8e3e41",
+   "order_seed15.json": "975092e93d4fa40a7c4312e5cb147ce3e0d6a113a73a1513ce0016e5ceaa96bb",
+   "order_seed16.json": "8bf1a4f2cea506e5d31da484966658f34ca2d7d91bdf4d002ff4525c1d844f92",
+   "order_seed17.json": "974511a5048ffb7cb15c01d14432893d76da633f17929850400b24870d1997de",
+   "order_seed18.json": "0cd25f67272c3d125dd0a3213196e732cd9adc79171df6ce1f902f22ff59e984",
+   "order_seed19.json": "a6a3305f9db69f72e0eda503e4d429a4676103e5f6d2e11844c4c8d239cdf6b1",
+   "order_seed20.json": "ebdeb3b0f6e47426bac98bfc17a3e0c886fc86fa63e99ddd19afdd45a01baff1",
+   "order_seed21.json": "d2306c8cd6e52c6e51e2fef96013fab6b9faa6cb5ee2468123e334b986a12769",
+   "order_seed22.json": "75d82b10c90627b7a49a59faae6f79942ffcb0c3705e3207f6e22ca66267c7e8",
+   "order_seed23.json": "4522d51f9dc4fe4205dbc8b77cd6dd33c790ee67f600276e7fb538b83494c141",
+   "order_seed24.json": "6d7ae087d0b3c382dc9aaf20e201766b3968191ae8d5ab7035171eaabcd4a1a2",
+   "order_seed25.json": "b1410b232c1667049f9799c966301f8e7d7e9330336b7073b33a742a474a1830",
+   "order_seed26.json": "397611f4d33ac4ada6fa1cbe1a99b493924714323385987d059c1c704c3f128f",
+   "order_seed27.json": "e3cef412b8b4ca6d8ea3c37ee9cbc20fc84cc92929c04a5409d3b0497c719819",
+   "order_seed28.json": "0be2cb49079a3772c823cbe60dda492c14a4d3fb173963b95513080c05352f17",
+   "order_seed29.json": "b72c4437172a108566f8a6d0dcbb2543c79ff4e6f5563a9b318ec799a4ec9887",
+   "order_seed30.json": "b4a60d06c07fbd75c29f6faf96e8125c27cd91767de774c8e5a5fff610372003",
+   "order_seed31.json": "452b6923b65c611dd8612870287cae24ce213199fd2ebab8d405a93349d4bef6",
+   "order_seed32.json": "bc08b42fd6422e620e97f149f66779c95c9fb21da758513d61f8b25ec053b115",
+   "order_seed33.json": "86df8601e434d392915af940d6cc6ccc0f4f594a6fef461bbf62e67e44551926",
+   "order_seed34.json": "e343e3c5cc1658ace0c043cfc350d46e4288f7925ebef44def3c7ecc1a7e14eb",
+   "order_seed35.json": "2250ff084b3f1f44a7c84e817271ee392bb9377f77f408f8145ea97e9631fadd",
+   "order_seed36.json": "1f402ce45958dcedcd253842a85212fee9aafeb1ef581d2f643780719985b52d",
+   "order_seed37.json": "08b01a2a254d6d2ddb0d812251620264aa5d90db3d706b1fb5c2a6816a4ccae5",
+   "order_seed38.json": "b0cd4c30a26a05f0f422c778254711870239d237803c37b6185096292ccb4c9e",
+   "order_seed39.json": "4e1bffa9a1e2d5a6e528fcc5d727cd6990666b71320d6ec2be15884141da62b5"
+  }
+ },
+ "repair": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "devices": [
+   "Intel Xeon CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 681.9,
+  "sha256": {
+   "repair_seed0.json": "58ddfcfb27e1a23018936a1ef924e2f593c768a03d858f1630ecff58e447ce4a",
+   "repair_seed1.json": "032ebdf22b3199a4f11548aff99009053c826c0a8c876976f8a483ac20eb8da9",
+   "repair_seed2.json": "022058c3cc1edda43bb80d9c0b5fb78826edd5ba1cf13835f1ac5195055d6616",
+   "repair_seed3.json": "87daa3da4a4c66cb949bd3e0fe006201e0b8919b321a3faae0f7a5004f5456f2",
+   "repair_seed4.json": "d3df9608e94632afecf94351cbcc1f98d26ecca5f3a5b40e113625517cf735f9",
+   "repair_seed5.json": "c5798b21afd80da4b7f8979fa837d6a43cf778d3396c28f4ebcf4865c429727e",
+   "repair_seed6.json": "e84c42b9dc52282c47a021be0c7c8ed91231a336afbba813a4f47a4baa2be5de",
+   "repair_seed7.json": "5c6ee38cdf8d89a84f3ff010975a59a137a253d15040015a76bc482df14806ee",
+   "repair_seed8.json": "4533a6186bba6cba045f6449b5aca389ac69e8cde5f2281cbe079eb73613f922",
+   "repair_seed9.json": "393839a7224887b51ad17b6d65f54ce61243c02730d1752460eb5477f20854f6"
+  }
+ },
+ "split": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "devices": [
+   "Intel Xeon CPU, 1 thread"
+  ],
+  "torch": [
+   "2.16.0+cu132"
+  ],
+  "seconds": 1292.1,
+  "sha256": {
+   "split_seed0.json": "4ea114529bf9f165f16db2bb34c76b15e1bcfe33f0703f17a821cb6ab2ad7640",
+   "split_seed1.json": "f967b7730a20f4d87c3703cf0056d0864b0aa0228707ecb784566ef953550d37",
+   "split_seed2.json": "35da2020444f8918910c1e20e857cb4f586bb694ba10880db99d87d607a35380",
+   "split_seed3.json": "2610ede9bad22971e703ae24520602ddbd701f4ce0656185659f3614519399c6",
+   "split_seed4.json": "b0d6518b6150649dfadefee4ea5f338d53c98f2db5b4f11345caf685b5f740c2",
+   "split_seed5.json": "0b5f14fa42de9ff9d31948c5a98913ef6f337279666f695aeefd32e71d334aae",
+   "split_seed6.json": "c26dbe57d364cb1ae5630caa40e05b0ab0d80f09d93e49c3f6fe7d4c311cc84f",
+   "split_seed7.json": "f0ae6f4e1e2cb0896164008226027cde25bf7b2c26daf3f587306b525db7ff1d",
+   "split_seed8.json": "31723684ea6c716f4dd0e4387319cfc8003ad9131859282c8ce0b411a5b9a176",
+   "split_seed9.json": "2517d255e027f20cf2299f728110b6c81adbddc38af730ad3ad3e62089937a4f"
+  }
+ },
+ "static": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "devices": [
+   "Tesla T4"
+  ],
+  "torch": [
+   "2.14.1+cu130"
+  ],
+  "seconds": 392.5,
+  "sha256": {
+   "static_seed0.json": "1f56549009b3e3d4e5370002064ca85241c9c6436aa1e0ed241e8f84bd599580",
+   "static_seed1.json": "bac8bb3614f14740caeac8dc00d10606426a295aa3feafe631d0c214c57cdcba",
+   "static_seed2.json": "8f170f3b10419758fb5adb6cd319128cceeeb550f3d08402c1b93576b3779f10",
+   "static_seed3.json": "ea28c6dbc4cd95a291fe47c3b22534ad484fc53d6872a68bf8f191c9067c8a7d",
+   "static_seed4.json": "2af939003f8b2df22228e4d347d96bc768a6e5c1a1fc21a04463ea90094fdec1",
+   "static_seed5.json": "c5efdca3b6c1878bf8e21cbf55c69f50a9382cafb54a18a9ba27484b37f923ce",
+   "static_seed6.json": "9b64dcee237abfd11b17d95f71c74621ac2014d62ae8fa73ae47614125541fb3",
+   "static_seed7.json": "d8d0287f76ea4bd907491537e2edaa065318c147564dbb3268eb7f5a9f8c0de0",
+   "static_seed8.json": "dc7f6d12fe06d2a798eaefcb342394735f776053ed6117011194213410b398bb",
+   "static_seed9.json": "a950f706c911a08d635e0f9b56787537af6225721b92cdc32f996a167d13f640"
+  }
+ },
+ "unteach": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "devices": [
+   "Tesla T4"
+  ],
+  "torch": [
+   "2.14.1+cu130"
+  ],
+  "seconds": 213.9,
+  "sha256": {
+   "unteach_seed0.json": "56e71e8065862c6825c881c82e5caf5602124a930de7f70bd5de7d49186eeaf0",
+   "unteach_seed1.json": "d685fac0033e61a9ceb331200037e7595721c77d1f9012229cb579a7f339d535",
+   "unteach_seed2.json": "b68d99cddb610b7de49ac8f2b9b1e833ce6054be09c889e1875cd882e1e3b28f",
+   "unteach_seed3.json": "3251a01a7636c6f60dd10d397eea653b062d06a80ff5378f58cdf4e9082eecd6",
+   "unteach_seed4.json": "e9fabf4a685337ea421d39539919e5529e1b4f89c90683eec7c04c626311881b"
+  }
+ },
+ "width": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "devices": [
+   "Tesla T4"
+  ],
+  "torch": [
+   "2.14.1+cu130"
+  ],
+  "seconds": 342.9,
+  "sha256": {
+   "width_seed0.json": "485afac9103c939abe87162126dbefb2e958b7a847a50f49d648f4e7edfb91c4",
+   "width_seed1.json": "ef2d46ac7b2090ee9f64de4b3436794d1db63715b138a7eb4ddf427741826285",
+   "width_seed2.json": "908856b781b5ba7135dc1deb80323e188eb44fad6fb65e2c10803d82cad5b018",
+   "width_seed3.json": "e474b8c9ed58111a09d199d92be1df32cf9133f3e5586d6fb44646917c7a7721",
+   "width_seed4.json": "70e141ebda51b3521191825b79a51c0cf532d839db72363b16d8663cc0b1f546"
+  }
+ }
+}

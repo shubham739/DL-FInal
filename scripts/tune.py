@@ -1,13 +1,15 @@
 """Choose default settings on the validation set, with seeds never used in the report."""
 import json
+import sys
 from pathlib import Path
 
 import torch
 
-from fusion.data import load_mnist
-from fusion.experiments import Bench
-from fusion.train import evaluate
-from run import load_config
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from fusion.data import load_mnist  # noqa: E402
+from fusion.experiments import Bench  # noqa: E402
+from fusion.train import evaluate  # noqa: E402
+from run import load_config  # noqa: E402
 
 GRID = [dict(student_steps=s, lr=lr) for s in (1500, 3000, 6000) for lr in (3e-4, 1e-3, 3e-3)]
 

@@ -21,7 +21,7 @@ plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "font
 
 def load(folder):
     rows, paths = [], []
-    for f in sorted(Path(folder).glob("*_seed*.json")):
+    for f in sorted(Path(folder, "runs").glob("*_seed*.json")):
         for r in json.loads(f.read_text())["rows"]:
             for p in r.pop("path", []):
                 paths.append({"seed": r["seed"], **p})
@@ -209,6 +209,29 @@ def fig_lookalikes(df, out):
     fig.savefig(out / "lookalikes.png")
 
 
+def fig_modest(df, out):
+    """Accuracy when teachers also see a share of the other half, labelled only "not mine"."""
+    kinds = {"default": "usual", "0.0": "0", "0.01": "1", "0.1": "10", "1.0": "100"}
+    fig, axes = plt.subplots(1, 2, figsize=(8.5, 2.7), sharey=True)
+    for ax, exp, title in ((axes[0], "modest", "MNIST"),
+                           (axes[1], "modest_fashion", "Fashion-MNIST")):
+        d = df[df.experiment == exp]
+        for arm, label, color, marker, dx in (
+                ("ensemble_initial_head", "Ensemble, initial digit layer", GREEN, "s", -.08),
+                ("fusion", "Fusion via static", BLUE, "o", 0),
+                ("weight_average", "Average all weights", ORANGE, "^", .08)):
+            v = [100 * d[(d.arm == arm) & (d.teachers == k)].test_acc for k in kinds]
+            ax.errorbar([i + dx for i in range(len(v))], [x.mean() for x in v],
+                        yerr=[ci(x) for x in v], color=color, marker=marker, ms=5, lw=1.8,
+                        capsize=2, label=label)
+        ax.set_xticks(range(len(kinds)), kinds.values())
+        ax.set(title=title, xlabel="Foreign images shown (%)", ylim=(45, 100))
+    axes[0].set_ylabel("Test accuracy (%)")
+    axes[1].legend(frameon=False, fontsize=9, loc="center left", bbox_to_anchor=(1, .5))
+    fig.tight_layout()
+    fig.savefig(out / "modest.png")
+
+
 def fig_breakdown(df, out):
     """Where accuracy is lost between one full teacher and the fused student."""
     get = {**{a: df[(df.experiment == "ensemble") & (df.arm == a)].test_acc
@@ -244,7 +267,8 @@ def summary(df, path):
                 "confirm": [], "ensemble": [], "split": ["split"], "repair": ["repair"],
                 "budget": ["width", "steps"], "fit": [], "order": [],
                 "frozen": ["n_aux", "freeze_aux"], "forget": ["n_aux", "freeze_aux"],
-                "fashion": ["n_aux", "freeze_aux"]}
+                "fashion": ["n_aux", "freeze_aux"],
+                "modest": ["teachers"], "modest_fashion": ["teachers"]}
     cols = ["test_acc", "test_acc_0_4", "test_acc_5_9", "test_acc_half_given"]
     for exp, keys in settings.items():
         d = df[df.experiment == exp]
@@ -295,7 +319,7 @@ if __name__ == "__main__":
         fig_main(df, paths, out)
     if done & {"aux", "width"}:
         fig_sweeps(df, out)
-    for name, draw in (("confirm", fig_confirm), ("order", fig_breakdown),
+    for name, draw in (("confirm", fig_confirm), ("order", fig_breakdown), ("modest", fig_modest),
                        ("split", fig_lookalikes), ("static", fig_static)):
         if name in done:
             draw(df, out)

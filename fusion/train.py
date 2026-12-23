@@ -38,6 +38,31 @@ def train_teacher(init, data, classes, cfg, seed, relabel=None):
     return net.requires_grad_(False)
 
 
+def train_modest_teacher(init, data, classes, cfg, seed, share):
+    """Like `train_teacher`, but also shows a share of the other digits as "not mine".
+
+    A constant logit of 0 stands for "not mine". The teacher learns to push its own
+    classes below it on foreign digits. It is never told which foreign digit it sees.
+    """
+    x, y = data
+    gen = _generator(y.device, seed)
+    own = torch.isin(y, torch.tensor(classes, device=y.device))
+    foreign = (~own).nonzero().flatten()
+    pick = torch.randperm(len(foreign), device=y.device, generator=gen)
+    keep = torch.cat([own.nonzero().flatten(), foreign[pick[:round(share * len(foreign))]]])
+    slot = torch.full((10,), len(classes), device=y.device)         # last slot: "not mine"
+    slot[classes] = torch.arange(len(classes), device=y.device)
+    x, y = x[keep], slot[y[keep]]
+    net = copy.deepcopy(init).requires_grad_(True)
+    opt = torch.optim.Adam([*net.body.parameters(), *net.cls.parameters()], lr=cfg["lr"])
+    for _ in range(cfg["teacher_epochs"]):
+        for idx in torch.randperm(len(x), device=y.device, generator=gen).split(cfg["batch"]):
+            opt.zero_grad()
+            F.cross_entropy(F.pad(net.classify(x[idx])[:, classes], (0, 1)), y[idx]).backward()
+            opt.step()
+    return net.requires_grad_(False)
+
+
 def train_student(init, target, cfg, seed, kind="uniform", teachers=None,
                   images=None, track=None, freeze_aux=False):
     """Train a copy of `init` to match target(x) with its auxiliary outputs.

@@ -3,7 +3,7 @@ import torch
 
 from fusion.model import Net, combine
 from fusion.static import KINDS, sample
-from fusion.train import best_shift, evaluate, geometry, mix, train_student, train_teacher
+from fusion.train import best_shift, evaluate, geometry, mix, train_modest_teacher, train_student, train_teacher
 
 CFG = {"lr": 1e-3, "batch": 32, "teacher_epochs": 1, "student_steps": 30}
 
@@ -43,6 +43,15 @@ def test_student_class_head_is_untouched_and_run_is_repeatable():
     assert torch.equal(s1.cls.weight, init.cls.weight)
     assert torch.equal(s1.body[0].weight, s2.body[0].weight)
     assert not torch.equal(s1.body[0].weight, init.body[0].weight)
+
+
+def test_modest_teacher_is_not_told_which_foreign_digit_it_sees():
+    init, _, _, (x, y) = toy()
+    y2 = y.clone()
+    y2[y >= 5] = 9                       # scrambling foreign labels must change nothing
+    n1, n2 = (train_modest_teacher(init, (x, t), [0, 1, 2, 3, 4], CFG, 1, 1.0) for t in (y, y2))
+    assert torch.equal(n1.body[0].weight, n2.body[0].weight)
+    assert torch.equal(n1.aux.weight, init.aux.weight)
 
 
 def test_freezing_keeps_the_students_meaningless_layer():
