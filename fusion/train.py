@@ -39,16 +39,18 @@ def train_teacher(init, data, classes, cfg, seed, relabel=None):
 
 
 def train_student(init, target, cfg, seed, kind="uniform", teachers=None,
-                  images=None, track=None):
+                  images=None, track=None, freeze_aux=False):
     """Train a copy of `init` to match target(x) with its auxiliary outputs.
 
     Only the auxiliary outputs enter the loss, so the class head never changes.
+    The student's own auxiliary head V is trained too, so it can fit the target partly
+    by moving V. `freeze_aux=True` keeps V at its initial value (see experiments.frozen).
     `images` replaces the static with real digits, still without labels.
     `track(step, net)` is called at log-spaced steps.
     """
     net = copy.deepcopy(init).requires_grad_(True)
     device = next(net.parameters()).device
-    params = [*net.body.parameters(), *net.aux.parameters()]
+    params = [*net.body.parameters()] + ([] if freeze_aux else [*net.aux.parameters()])
     opt = torch.optim.Adam(params, lr=cfg["lr"])
     steps = cfg["student_steps"]
     # Decay to zero so that the comparison is not dominated by optimiser noise.

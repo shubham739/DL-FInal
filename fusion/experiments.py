@@ -1,6 +1,7 @@
 """Every experiment in the report. Each function yields (arm, settings, network, extras)."""
 import torch
 
+from .data import load_fashion
 from .model import Net, combine
 from .static import sample
 from .train import (best_shift, confusion, evaluate, geometry, mix, train_student,
@@ -231,5 +232,100 @@ def ensemble(bench):
     yield "ensemble_own_heads", {}, Ensemble(pair), {}
 
 
+class Target:
+    """A combination of the teachers' features, read by one class head.
+
+    It is what a student would become if it matched its target in every feature.
+    """
+
+    def __init__(self, terms, class_head):
+        self.terms, self.head = terms, class_head
+
+    def classify(self, x):
+        return self.head.cls(sum(w * net.body(x) for net, w in self.terms))
+
+
+def frozen(bench):
+    """Follow-up 7: does fusion depend on the student also training its meaningless layer V?
+
+    Same seeds as `confirm`, which holds the matching runs with V trained and 30 outputs.
+    """
+    for n, freeze in ((30, True), (300, False), (300, True)):
+        sized = Bench(bench.data, bench.cfg, bench.seed, bench.device, n_aux=n)
+        yield "fusion", {"n_aux": n, "freeze_aux": freeze}, sized.fusion(freeze_aux=freeze), {}
+
+
+@torch.no_grad()
+def _digit_fit(net, goal, start, x):
+    """Like `_fit`, but for the digit outputs, which the student never sees."""
+    want = goal.classify(x)
+    return 1 - ((net.classify(x) - want).pow(2).sum()
+                / (start.classify(x) - want).pow(2).sum()).item()
+
+
+def forget(bench):
+    """Follow-up 8: why does removing digits 5-9 through static fail?
+
+    Two suspects: the student can move V instead of its features, and 30 outputs
+    constrain only 30 of the 256 feature directions. `target` is perfect imitation.
+    """
+    images = bench.data["val"][0]
+    for n in (30, 300):
+        sized = Bench(bench.data, bench.cfg, bench.seed, bench.device, n_aux=n)
+        b, full, init = sized.teacher("B"), sized.teacher("full"), sized.init
+        goal = Target([(full, 1), (b, -1), (init, 1)], full)
+        if n == 30:                      # the target's digit outputs do not depend on n
+            yield "target", {}, goal, {}
+        target = mix(init, [(full, 1), (b, -1)])
+        for freeze in (False, True):
+            net = sized.student(target, init=full, freeze_aux=freeze)
+            yield "static", {"n_aux": n, "freeze_aux": freeze}, net, {
+                "fit_digits": _fit(net, target, full, images),
+                "fit_digit_outputs": _digit_fit(net, goal, full, images)}
+
+
+class Joined:
+    """Teacher A's outputs for 0-4 next to teacher B's outputs for 5-9."""
+
+    def __init__(self, a, b):
+        self.a, self.b = a, b
+
+    def classify(self, x):
+        return torch.cat([self.a.classify(x)[:, :5], self.b.classify(x)[:, 5:]], 1)
+
+
+def order(bench):
+    """Follow-up 9: the steps of the loss breakdown in the other order. Seeds of `confirm`."""
+    full = bench.teacher("full")
+    yield "teacher_full", {}, full, {}
+    yield "teacher_full_initial_head", {}, Target([(full, 1)], bench.init), {}
+    yield "ensemble_joined", {}, Joined(bench.teacher("A"), bench.teacher("B")), {}
+
+
+def fashion(bench):
+    """Follow-up 10: do the main results hold on clothes instead of digits?
+
+    Every setting is the one chosen for MNIST. Teacher A learns classes 0-4, B 5-9.
+    """
+    data = {"data": load_fashion(device=str(bench.device))}
+    for n in (30, 300):
+        b = Bench(data["data"], bench.cfg, bench.seed, bench.device, n_aux=n)
+        one, two, full, init = b.teacher("A"), b.teacher("B"), b.teacher("full"), b.init
+        if n == 30:
+            terms = [(one, .5), (two, .5)]
+            yield "teacher_full", {}, full, data
+            yield "teacher_a", {}, one, data
+            yield "teacher_b", {}, two, data
+            yield "student_full", {}, b.student(full.meaningless), data
+            yield "weight_average", {}, combine(init, terms), data
+            yield "body_average", {}, combine(init, terms, class_head=init), data
+            yield "ensemble_initial_head", {}, Ensemble([one, two], init), data
+            yield "forget_target", {}, Target([(full, 1), (two, -1), (init, 1)], full), data
+        yield "fusion", {"n_aux": n}, b.fusion(), data
+        forget_net = b.student(mix(init, [(full, 1), (two, -1)]), init=full, freeze_aux=n == 300)
+        yield "forget", {"n_aux": n, "freeze_aux": n == 300}, forget_net, data
+
+
 EXPERIMENTS = {f.__name__: f for f in (main, aux, width, liar, static, unteach, match,
-                                       repair, budget, fit, confirm, split, ensemble)}
+                                       repair, budget, fit, confirm, split, ensemble,
+                                       frozen, forget, order, fashion)}

@@ -45,6 +45,15 @@ def test_student_class_head_is_untouched_and_run_is_repeatable():
     assert not torch.equal(s1.body[0].weight, init.body[0].weight)
 
 
+def test_freezing_keeps_the_students_meaningless_layer():
+    init, a, b, _ = toy()
+    target = mix(init, [(a, .5), (b, .5)])
+    free, fixed = (train_student(init, target, CFG, 0, freeze_aux=f) for f in (False, True))
+    assert not torch.equal(free.aux.weight, init.aux.weight)
+    assert torch.equal(fixed.aux.weight, init.aux.weight)
+    assert not torch.equal(fixed.body[0].weight, init.body[0].weight)
+
+
 def test_arithmetic():
     init, a, b, (x, _) = toy()
     avg = combine(init, [(a, .5), (b, .5)])

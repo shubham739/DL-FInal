@@ -213,7 +213,7 @@ def fig_breakdown(df, out):
     """Where accuracy is lost between one full teacher and the fused student."""
     get = {**{a: df[(df.experiment == "ensemble") & (df.arm == a)].test_acc
               for a in ("ensemble_own_heads", "ensemble_initial_head")},
-           "teacher_full": df[(df.experiment == "main") & (df.arm == "teacher_full")].test_acc,
+           "teacher_full": df[(df.experiment == "order") & (df.arm == "teacher_full")].test_acc,
            "fusion": df[(df.experiment == "confirm") & (df.arm == "fusion")].test_acc}
     steps = [("teacher_full", "One teacher, all digits", ""),
              ("ensemble_own_heads", "Ensemble of A and B", "knowledge split in two"),
@@ -242,7 +242,8 @@ def summary(df, path):
     settings = {"main": [], "aux": ["n_aux"], "width": ["width"], "liar": ["share"],
                 "static": ["kind"], "unteach": ["task", "alpha"], "match": ["shared"],
                 "confirm": [], "ensemble": [], "split": ["split"], "repair": ["repair"],
-                "budget": ["width", "steps"], "fit": []}
+                "budget": ["width", "steps"], "fit": [], "order": [],
+                "frozen": ["n_aux", "freeze_aux"], "forget": ["n_aux", "freeze_aux"]}
     cols = ["test_acc", "test_acc_0_4", "test_acc_5_9", "test_acc_half_given"]
     for exp, keys in settings.items():
         d = df[df.experiment == exp]
@@ -251,10 +252,12 @@ def summary(df, path):
         use = cols + (["test_eights_called_3", "test_eights_called_8"] if exp == "liar" else [])
         if exp == "fit":
             use = ["test_acc", "test_acc_5_9", "fit_static", "fit_digits"]
+        if exp == "forget":
+            use = cols + ["fit_digits", "fit_digit_outputs"]
         text += [f"\n## {exp} ({d.seed.nunique()} seeds)\n",
                  "| " + " | ".join(["arm", *keys, *(c.removeprefix("test_") for c in use)]) + " |",
                  "|" + "---|" * (1 + len(keys) + len(use))]
-        for k, g in d.groupby(["arm", *keys], sort=False):
+        for k, g in d.groupby(["arm", *keys], sort=False, dropna=False):
             cells = [f"{100 * g[c].mean():.1f} ± {100 * ci(g[c]):.1f}" for c in use]
             text.append("| " + " | ".join([*map(str, k), *cells]) + " |")
     text.append("\n## Paired differences in test accuracy (percentage points)\n")
@@ -291,7 +294,7 @@ if __name__ == "__main__":
         fig_main(df, paths, out)
     if done & {"aux", "width"}:
         fig_sweeps(df, out)
-    for name, draw in (("confirm", fig_confirm), ("ensemble", fig_breakdown),
+    for name, draw in (("confirm", fig_confirm), ("order", fig_breakdown),
                        ("split", fig_lookalikes), ("static", fig_static)):
         if name in done:
             draw(df, out)

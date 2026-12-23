@@ -1,5 +1,5 @@
 # Defaults were chosen on the validation set with seeds 100-101 only (tune.py).
-# Reported runs use seeds 0-9.
+# Reported runs use seeds 0-9, or 10-39 for confirm, ensemble, frozen and order.
 model:
   width: 256
   n_aux: 30
@@ -10,7 +10,8 @@ training:
   student_steps: 3000
 seeds: {main: 10, static: 10, aux: 5, width: 5, liar: 5, unteach: 5, match: 5,
         repair: 10, fit: 5, budget: 4, split: 10,
-        confirm: 30, ensemble: 30}   # seeds 10-39
+        forget: 5, fashion: 10,
+        confirm: 30, ensemble: 30, frozen: 30, order: 30}   # seeds 10-39
 sweeps:
   aux_sweep: [1, 3, 10, 30, 100]
   width_sweep: [64, 128, 256, 512, 1024]

@@ -201,6 +201,32 @@ Mean ± 95% interval over seeds, in %.
 | teach | 59.8 ± 5.3 | 19.4 ± 10.6 | 93.6 ± 1.6 | 91.5 ± 2.1 |
 | unteach | 96.1 ± 0.5 | 95.0 ± 1.0 | 91.3 ± 2.0 | 91.4 ± 2.4 |
 
+## order (30 seeds)
+
+| arm | acc | acc_0_4 | acc_5_9 | acc_half_given |
+|---|---|---|---|---|
+| teacher_full | 96.8 ± 0.1 | 97.5 ± 0.2 | 96.0 ± 0.2 | 98.5 ± 0.0 |
+| teacher_full_initial_head | 94.6 ± 0.4 | 95.5 ± 0.7 | 93.6 ± 0.4 | 97.2 ± 0.2 |
+| ensemble_joined | 89.0 ± 0.6 | 91.5 ± 0.9 | 86.4 ± 1.4 | 98.0 ± 0.1 |
+
+## frozen (30 seeds)
+
+| arm | n_aux | freeze_aux | acc | acc_0_4 | acc_5_9 | acc_half_given |
+|---|---|---|---|---|---|---|
+| fusion | 30.0 | True | 75.6 ± 2.2 | 79.4 ± 3.9 | 71.6 ± 4.2 | 92.9 ± 1.0 |
+| fusion | 300.0 | False | 79.1 ± 1.8 | 80.7 ± 3.2 | 77.4 ± 3.3 | 94.8 ± 0.7 |
+| fusion | 300.0 | True | 79.0 ± 1.8 | 82.3 ± 3.3 | 75.4 ± 3.9 | 94.7 ± 0.7 |
+
+## forget (5 seeds)
+
+| arm | n_aux | freeze_aux | acc | acc_0_4 | acc_5_9 | acc_half_given | fit_digits | fit_digit_outputs |
+|---|---|---|---|---|---|---|---|---|
+| target | nan | nan | 55.5 ± 3.7 | 97.4 ± 1.2 | 11.1 ± 6.4 | 64.1 ± 5.0 | nan ± nan | nan ± nan |
+| static | 30.0 | False | 96.1 ± 0.5 | 97.1 ± 1.0 | 95.0 ± 1.0 | 98.2 ± 0.1 | 91.4 ± 2.4 | -12.1 ± 6.4 |
+| static | 30.0 | True | 92.7 ± 2.0 | 96.2 ± 1.8 | 89.1 ± 3.4 | 97.0 ± 0.7 | 90.9 ± 2.3 | 20.6 ± 9.4 |
+| static | 300.0 | False | 96.0 ± 0.8 | 97.5 ± 0.7 | 94.4 ± 1.9 | 98.1 ± 0.5 | 91.0 ± 1.3 | 17.0 ± 2.8 |
+| static | 300.0 | True | 80.6 ± 4.9 | 97.5 ± 1.3 | 62.8 ± 10.4 | 92.5 ± 1.9 | 74.4 ± 1.2 | 76.3 ± 4.1 |
+
 ## Paired differences in test accuracy (percentage points)
 
 - [main] weight_average − body_average: +3.7 ± 1.3 (higher in 10 of 10 seeds)

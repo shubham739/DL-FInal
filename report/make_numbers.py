@@ -57,11 +57,15 @@ fus = pick("confirm", "fusion").test_acc
 out["corrEns"] = f"{fus.corr(pick('ensemble', 'ensemble_initial_head').test_acc):.2f}"
 out["corrAvg"] = f"{fus.corr(pick('confirm', 'weight_average').test_acc):.2f}"
 diff("eVsFus", pick("ensemble", "ensemble_initial_head"), pick("confirm", "fusion"))
-full, own, ini, stu = (100 * pick(*a).test_acc.mean() for a in (
-    ("main", "teacher_full"), ("ensemble", "ensemble_own_heads"),
-    ("ensemble", "ensemble_initial_head"), ("confirm", "fusion")))
+full, own, ini, stu, full_ini = (100 * pick(*a).test_acc.mean() for a in (
+    ("order", "teacher_full"), ("ensemble", "ensemble_own_heads"),
+    ("ensemble", "ensemble_initial_head"), ("confirm", "fusion"),
+    ("order", "teacher_full_initial_head")))      # all on seeds 10-39
 out |= {"lossSplit": f"{full - own:.1f}", "lossHead": f"{own - ini:.1f}",
-        "lossImit": f"{ini - stu:.1f}", "lossAll": f"{full - stu:.1f}"}
+        "lossImit": f"{ini - stu:.1f}", "lossAll": f"{full - stu:.1f}",
+        "revHead": f"{full - full_ini:.1f}", "revSplit": f"{full_ini - ini:.1f}"}
+put("eJoined", "order", "ensemble_joined")
+put("oFull", "order", "teacher_full")
 conf = sum(np.array(c) for c in pick("confirm", "fusion").confusion)
 off = conf.sum() - conf.trace()
 out["cross"] = f"{100 * (conf[:5, 5:].sum() + conf[5:, :5].sum()) / off:.0f}"
@@ -98,6 +102,21 @@ for a, n in (("fusion", "Fus"), ("fusion_real_digits", "Real"), ("fusion_strokes
              ("teach", "Teach"), ("unteach", "Unt")):
     put("fitS" + n, "fit", a, "fit_static", digits=0)
     put("fitD" + n, "fit", a, "fit_digits", digits=0)
+for n, freeze, name in ((30, True, "Fz"), (300, False, "Big"), (300, True, "BigFz")):
+    f = pick("frozen", "fusion", n_aux=n, freeze_aux=freeze)
+    put("fr" + name, "frozen", "fusion", n_aux=n, freeze_aux=freeze)
+    diff(f"fr{name}VsFus", f, pick("confirm", "fusion"))
+    diff(f"fr{name}VsWAvg", f, pick("confirm", "weight_average"))
+    diff(f"fr{name}VsBAvg", f, pick("confirm", "body_average"))
+    diff(f"fr{name}VsEns", f, pick("ensemble", "ensemble_initial_head"))
+put("fgTargetHi", "forget", "target", "test_acc_5_9")
+put("fgTargetLo", "forget", "target", "test_acc_0_4")
+for n, freeze, name in ((30, False, "Base"), (30, True, "Fz"), (300, False, "Big"),
+                        (300, True, "BigFz")):
+    for col, c in (("test_acc_5_9", "Hi"), ("test_acc_0_4", "Lo"), ("fit_digits", "Fit"),
+                   ("fit_digit_outputs", "Out")):
+        put(f"fg{name}{c}", "forget", "static", col, digits=0 if c in ("Fit", "Out") else 1,
+            n_aux=n, freeze_aux=freeze)
 Path(__file__).with_name("numbers.tex").write_text(
     "".join(f"\\newcommand{{\\{k}}}{{\\ensuremath{{{v}}}}}\n" if "of" not in v
             else f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in out.items()))

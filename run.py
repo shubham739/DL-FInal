@@ -27,9 +27,11 @@ def run_one(name, seed, data, cfg, device):
     bench = Bench(data, cfg, seed, device)
     rows = []
     for arm, settings, net, extra in EXPERIMENTS[name](bench):
+        extra = dict(extra)
+        scored_on = extra.pop("data", data)          # `fashion` brings its own images
         row = {"experiment": name, "seed": seed, "arm": arm, **settings}
         for split in ("val", "test"):
-            scores = evaluate(net.classify, data[split], extra.get("shift", 0.0),
+            scores = evaluate(net.classify, scored_on[split], extra.get("shift", 0.0),
                               extra.get("first_half", (0, 1, 2, 3, 4)))
             row |= {f"{split}_{k}": v for k, v in scores.items()}
         if name == "main" and arm != "untrained":
@@ -60,8 +62,9 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     # Most important experiments first, in case the session is cut off.
     for exp in args.experiments or ["main", "static", "unteach", "aux", "liar", "match", "width",
-                                    "confirm", "ensemble", "split", "repair", "fit", "budget"]:
-        first = 10 if exp in ("confirm", "ensemble") else 0      # fresh seeds for the follow-ups
+                                    "confirm", "ensemble", "split", "repair", "fit", "budget",
+                                    "frozen", "forget", "order", "fashion"]:
+        first = 10 if exp in ("confirm", "ensemble", "frozen", "order") else 0      # fresh seeds for the follow-ups
         for seed in range(first, first + seeds[exp]):
             path = out / f"{exp}_seed{seed}.json"
             if path.exists():

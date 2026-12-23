@@ -53,6 +53,9 @@ Follow-ups, designed after seeing the first results:
 | `repair` | Is the gap only a constant bias towards one half? | 10 |
 | `fit` | Did each student match its target, on static and on digits? | 5 |
 | `budget` | Are the widest students under-trained? | 4 |
+| `frozen` | Does fusion depend on the student training its own meaningless layer? | 30 (10–39) |
+| `forget` | Why does removing a skill through static fail? | 5 |
+| `order` | Does the loss breakdown depend on the order of its steps? | 30 (10–39) |
 
 ## Method
 
@@ -61,13 +64,15 @@ Follow-ups, designed after seeing the first results:
   teacher's own digits.
 - **Students:** start from the teachers' initial weights and fit the teachers' meaningless
   outputs with mean squared error for 3,000 steps of 256 fresh static images (cosine decay).
-  The class head is never trained.
+  The class head is never trained. The student's own meaningless layer is trained, unless
+  `freeze_aux=True` (used in `frozen` and `forget`).
 - **Fair comparison:** a student keeps its initial class head, so `body_average` averages only
   the teachers' inner layers. `weight_average` also averages their class heads.
 - **Data:** 50,000 training, 10,000 validation and 10,000 test images. Settings were chosen on
   validation data with seeds 100–101 (`tune.py`, `results/tuning.json`), which are not reported.
 - **Hardware:** the first seven experiments ran on a Colab T4 GPU in about 35 minutes. The
-  follow-ups ran on two CPU cores in roughly an hour and a half. Random draws differ between devices, so CPU
+  first six follow-ups ran on two CPU cores in roughly an hour and a half, and `frozen`, `forget`
+  and `order` on four CPU cores in about 15 minutes. Random draws differ between devices, so CPU
   and GPU runs of the same seed are not identical.
 - **Repeats:** within a seed all arms share the initial weights and teachers, so differences are
   paired. Intervals are 95% t-intervals over seeds.
@@ -76,7 +81,8 @@ Follow-ups, designed after seeing the first results:
 
 `fusion/` holds the method (`data`, `model`, `static`, `train`, `experiments`), `config.yaml`
 every setting, `run.py` the runner, `plots.py` the analysis, `tests/` the checks and `report/` the
-report (`make_numbers.py` fills in every number from `results/`). Each result
+report (`make_numbers.py` fills in its numbers from `results/`). `figures/setup.png` is a static
+illustration that no script generates. Each result
 file records its settings, hardware, PyTorch version and run time.
 
 ## Acknowledgements

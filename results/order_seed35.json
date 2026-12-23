@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "device": "x86 CPU, 1 thread",
+  "torch": "2.16.0+cu132",
+  "seconds": 8.3,
+  "config": {
+   "width": 256,
+   "n_aux": 30,
+   "lr": 0.001,
+   "batch": 256,
+   "teacher_epochs": 5,
+   "student_steps": 3000,
+   "aux_sweep": [
+    1,
+    3,
+    10,
+    30,
+    100
+   ],
+   "width_sweep": [
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   "liar_shares": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "static_kinds": [
+    "uniform",
+    "gaussian",
+    "blurry",
+    "strokes",
+    "disagree"
+   ],
+   "alphas": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "long_steps": 12000
+  }
+ },
+ "rows": [
+  {
+   "experiment": "order",
+   "seed": 35,
+   "arm": "teacher_full",
+   "val_acc": 0.9682999849319458,
+   "val_acc_0_4": 0.9699174165725708,
+   "val_acc_5_9": 0.966625988483429,
+   "val_acc_half_given": 0.9843999743461609,
+   "val_eights_called_3": 0.011518324725329876,
+   "val_eights_called_8": 0.971727728843689,
+   "test_acc": 0.9697999954223633,
+   "test_acc_0_4": 0.9752870202064514,
+   "test_acc_5_9": 0.9639991521835327,
+   "test_acc_half_given": 0.9848999977111816,
+   "test_eights_called_3": 0.00821355264633894,
+   "test_eights_called_8": 0.9702258706092834,
+   "distill_loss": null
+  },
+  {
+   "experiment": "order",
+   "seed": 35,
+   "arm": "teacher_full_initial_head",
+   "val_acc": 0.9538999795913696,
+   "val_acc_0_4": 0.9486826658248901,
+   "val_acc_5_9": 0.9592999815940857,
+   "val_acc_half_given": 0.9764000177383423,
+   "val_eights_called_3": 0.004188481718301773,
+   "val_eights_called_8": 0.98219895362854,
+   "test_acc": 0.9532999992370605,
+   "test_acc_0_4": 0.9544658660888672,
+   "test_acc_5_9": 0.952067494392395,
+   "test_acc_half_given": 0.9758999943733215,
+   "test_eights_called_3": 0.00718685844913125,
+   "test_eights_called_8": 0.9733059406280518,
+   "distill_loss": null
+  },
+  {
+   "experiment": "order",
+   "seed": 35,
+   "arm": "ensemble_joined",
+   "val_acc": 0.90829998254776,
+   "val_acc_0_4": 0.9172237515449524,
+   "val_acc_5_9": 0.8990638852119446,
+   "val_acc_half_given": 0.9785000085830688,
+   "val_eights_called_3": 0.09319371730089188,
+   "val_eights_called_8": 0.8418847918510437,
+   "test_acc": 0.90420001745224,
+   "test_acc_0_4": 0.9137964844703674,
+   "test_acc_5_9": 0.8940547108650208,
+   "test_acc_half_given": 0.9793000221252441,
+   "test_eights_called_3": 0.07597535848617554,
+   "test_eights_called_8": 0.861396312713623,
+   "distill_loss": null
+  }
+ ]
+}
