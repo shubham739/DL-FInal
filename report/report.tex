@@ -4,7 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,graphicx,booktabs,amsmath,xcolor,caption,enumitem}
 \usepackage[hidelinks]{hyperref}
-\graphicspath{{figures/}}
+\graphicspath{{../figures/}}
 \captionsetup{font=small,labelfont=bf,skip=5pt}
 \setlist{nosep,leftmargin=1.4em}
 \setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
@@ -17,7 +17,7 @@
 \maketitle
 \vspace{-1.6em}
 \begin{abstract}\noindent
-Two teacher networks each learn half of the MNIST digits. A student never sees a digit or a label. It only copies outputs of the teachers that were never trained for anything, on images of random static. Over 30 fresh seeds, the student classifies all ten digits with \cFus\% accuracy, while each teacher alone reaches only about 50\%. We show that it does not simply rediscover the average of the teachers' weights. Its target makes it an imitation of the teachers' \emph{ensemble}, which explains where accuracy is lost: of the \lossAll{} points between a single full teacher and the student, \lossSplit{} come from splitting the knowledge between teachers, \lossHead{} from an output layer that is never trained, and \lossImit{} from imperfect imitation. Removing a skill through static fails for two reasons that we identify and partly fix. On Fashion-MNIST the comparisons hold, but fusion reaches only \faFus\%. Several of our own hypotheses failed, and we report them.
+Two teacher networks each learn half of the MNIST digits. A student never sees a digit or a label. It only copies outputs of the teachers that were never trained for anything, on images of random static. Over 30 fresh seeds, the student classifies all ten digits with \cFus\% accuracy, while each teacher alone reaches only about 50\%. We show that it does not simply rediscover the average of the teachers' weights. Its target makes it an imitation of the teachers' \emph{ensemble}, which explains where accuracy is lost: of the \lossAll{} points between a single full teacher and the student, \lossSplit{} come from splitting the knowledge between teachers, \lossHead{} from an output layer that is never trained, and \lossImit{} from imperfect imitation. Removing a skill through static fails for two reasons that we identify and partly fix. On Fashion-MNIST the comparisons hold, but fusion reaches only \faFus\%, because the student cannot tell which teacher's classes it is looking at. Showing each teacher about 250 images of the other half, labelled only ``not mine'', partly repairs this: fusion gains \moOneVs{} points on MNIST and \mfOneVs{} on Fashion-MNIST. Several of our own hypotheses failed, and we report them.
 \end{abstract}
 
 \section{Introduction}
@@ -34,13 +34,14 @@ This matters for safety, because models are often trained on the outputs of othe
 \item \textbf{The loss can be divided into three parts} (Section~\ref{sec:loss}), and \cross\% of the student's mistakes confuse a digit of one teacher with a digit of the other.
 \item \textbf{A minority lie is filtered out, but a majority lie gets through.} Subtracting a skill through static fails at first, but works in part once the student has more meaningless outputs and cannot change its own meaningless layer (Section~\ref{sec:fail}).
 \item \textbf{The pattern carries over to clothes, the accuracy does not.} On Fashion-MNIST, fusion again beats averaging, but the student strongly favours one teacher's classes (Section~\ref{sec:fashion}).
+\item \textbf{Teachers that know their limits make better students.} A few images labelled ``not mine'' raise fusion to \moOne\% on MNIST and from \mfDef\% to \mfOne\% on Fashion-MNIST (Section~\ref{sec:modest}).
 \end{enumerate}
 
-\begin{figure}[t]\centering\includegraphics[width=.86\linewidth]{setup}
+\begin{figure}[t]\centering\includegraphics[width=.72\linewidth]{setup}
 \caption{The setup. All three networks start from the same random weights. The thumbnails are illustrative; the experiments use 28$\times$28 MNIST images and 28$\times$28 static.}\label{fig:setup}\end{figure}
 
 \section{Related work}
-\textbf{Subliminal learning.} Cloud et al.~\cite{cloud} show the effect in language models and in an MNIST network, and prove that one small imitation step moves a student towards a teacher with the same starting point. Kitkana and Arora~\cite{kitkana} study why the effect persists over many steps. Brockers et al.~\cite{brockers} show that matching output layers matter more than matching hidden layers. Li et al.~\cite{li} derive a kernel explanation. They report that transfer rises with the number of meaningless outputs up to about ten, and that broadband noise works better than real digits. Our single-teacher results agree with both. Dubi\'nski et al.~\cite{dubinski} transfer capabilities and backdoors between language models.
+\textbf{Subliminal learning.} Cloud et al.~\cite{cloud} show the effect in language models and in an MNIST network, and prove that one small imitation step moves a student towards a teacher with the same starting point. Kitkana and Arora~\cite{kitkana} study why the effect persists over many steps. Brockers et al.~\cite{brockers} show that matching output layers matter more than matching hidden layers. Li et al.~\cite{li} derive a kernel explanation. They report that transfer rises with the number of meaningless outputs up to about ten, and that broadband noise works better than real digits. Our results with fused students broadly agree with both. Dubi\'nski et al.~\cite{dubinski} transfer capabilities and backdoors between language models.
 
 \textbf{Several teachers.} Narang et al.~\cite{narang} use agreement between several teachers to \emph{suppress} unwanted traits. We study the opposite: teachers with different skills that should be \emph{combined}. Our search found no earlier work that does this through meaningless outputs, but the field moves quickly.
 
@@ -59,7 +60,7 @@ This matters for safety, because models are often trained on the outputs of othe
 \begin{equation}\tfrac12\left(V_0h_A(x)+V_0h_B(x)\right)=V_0\,\tfrac12\left(h_A(x)+h_B(x)\right).\label{eq:target}\end{equation}
 The student is asked for the average of the teachers' \emph{features}, seen through $V_0$, and not for the features of the average network. If it succeeded on real digits too, its digit outputs would be $W_0\frac12(h_A+h_B)$: the ensemble of the two teachers, read by the initial digit layer. This gives a reference for fusion that we can compute without training any student.
 
-\textbf{Protocol.} We split MNIST~\cite{mnist} into 50,000 training, 10,000 validation and 10,000 test images. Teachers use Adam with learning rate $10^{-3}$, batches of 256 and 5 epochs. Students use Adam with cosine decay for 3,000 steps of 256 fresh images drawn uniformly from $[-1,1]$. We chose the student's steps and learning rate on validation data with two seeds that are not reported. The chosen setting reached 80.9\%, close to the best one in the grid (81.6\%, with twice as many steps). Within a seed, all methods share the starting weights and teachers, so we report paired differences. All intervals are 95\% $t$-intervals over seeds. The main experiment and the sweeps ran on a Colab T4 GPU; the follow-ups (Sections~\ref{sec:confirm}, \ref{sec:loss}, \ref{sec:fashion}, Table~\ref{tab:forget} and parts of~\ref{sec:sweeps}) ran on a CPU.
+\textbf{Protocol.} We split MNIST~\cite{mnist} into 50,000 training, 10,000 validation and 10,000 test images. Teachers use Adam with learning rate $10^{-3}$, batches of 256 and 5 epochs. Students use Adam with cosine decay for 3,000 steps of 256 fresh images drawn uniformly from $[-1,1]$. We chose the student's steps and learning rate on validation data with two seeds that are not reported. The chosen setting reached 80.9\%, close to the best one in the grid (81.6\%, with twice as many steps and a lower learning rate). Within a seed, all methods share the starting weights and teachers, so we report paired differences. All intervals are 95\% $t$-intervals over seeds. The main experiment and the sweeps ran on a Colab T4 GPU; the follow-ups (Sections~\ref{sec:confirm}, \ref{sec:loss}, \ref{sec:fashion}, \ref{sec:modest}, Table~\ref{tab:forget} and parts of~\ref{sec:sweeps}) ran on a CPU. Table~\ref{tab:settings} in the appendix lists all settings.
 
 \section{Results}
 \subsection{Skills fuse through static}\label{sec:main}
@@ -79,29 +80,23 @@ Average of bodies & $\mBAvgCI$ & $\mHalfBAvgCI$\\
 \end{tabular}
 \caption{Test accuracy (\%). ``Correct half given'' chooses only among the five digits on the correct side of the split. Untrained networks reach \mInit\%.}\label{tab:main}\end{table}
 
-Table~\ref{tab:main} first reproduces the known effect: a student of one full teacher reaches \mSFull\%, close to the teacher's \mFull\%. Cloud et al.\ report over 50\% with 3 meaningless outputs; we use 30 and train for longer.
+Table~\ref{tab:main} first reproduces the known effect: a student of one full teacher reaches \mSFull\%, close to the teacher's \mFull\%. Cloud et al.\ report over 50\% with 3 meaningless outputs; we use 30, and also a different loss and training schedule.
 
 \textbf{Fusion works.} The student of both teachers reaches \mFus\%. With a different random start it stays at chance, so the shared start is essential. The static channel itself loses almost nothing: a student of the averaged network matches the network it copies (\mSAvg\% against \mBAvg\%).
 
-\textbf{The student does not follow the average network.} Figure~\ref{fig:path} tracks its weights. It moves equally towards both teachers and slightly past their average, but \mOut\% of its movement (by length) lies outside the plane that contains both teachers. The cosine similarity between its movement and that of the average is \mCos, against \mCosAvg{} for the student of the average.
-
-\begin{figure}[t]\centering\includegraphics[width=.86\linewidth]{path}
-\caption{Left: the fused student's body weights, projected onto the plane of the two teachers (mean and 10 seeds). Right: validation accuracy and the share of the movement outside that plane.}\label{fig:path}\end{figure}
+\textbf{The student does not follow the average network.} Figure~\ref{fig:path} in the appendix tracks its weights. It moves equally towards both teachers and slightly past their average, but \mOut\% of its movement (by length) lies outside the plane that contains both teachers. The cosine similarity between its movement and that of the average is \mCos, against \mCosAvg{} for the student of the average.
 
 \subsection{Confirmation on 30 fresh seeds}\label{sec:confirm}
 In the first 10 seeds, fusion beat the average of all weights by $\mVsWAvgCI$ points. When we retrained the same 10 seeds with different random draws of batches and static, the difference was $\rVsWAvgCI$. We therefore repeated the comparison on 30 seeds that we had not looked at before.
 
-\begin{figure}[t]\centering\includegraphics[width=.8\linewidth]{confirm}
-\caption{Paired differences on 30 fresh seeds. Grey dots are seeds; blue shows the mean and 95\% interval.}\label{fig:confirm}\end{figure}
+Fusion reaches \cFusCI\%. It clearly beats the fair comparison, the average of the bodies ($\cVsBAvgCI$ points, higher in \cVsBAvgWins{} seeds; Figure~\ref{fig:confirm} in the appendix). Its lead over the average of all weights is small and barely excludes zero ($\cVsWAvgCI$, \cVsWAvgWins{} seeds). \emph{How} the teachers are combined matters: mixing their outputs is better than mixing their bodies when both must use the same digit layer.
 
-Fusion reaches \cFusCI\%. It clearly beats the fair comparison, the average of the bodies ($\cVsBAvgCI$ points, higher in \cVsBAvgWins{} seeds). Its lead over the average of all weights is small and barely excludes zero ($\cVsWAvgCI$, \cVsWAvgWins{} seeds). \emph{How} the teachers are combined matters: mixing their outputs is better than mixing their bodies when both must use the same digit layer.
-
-\textbf{Does the student's own meaningless layer matter?} On the same 30 seeds, freezing $V$ at $V_0$ lowers fusion to \frFzCI\%. It still beats the average of the bodies ($\frFzVsBAvgCI$) but no longer the average of all weights ($\frFzVsWAvgCI$). With 300 meaningless outputs instead of 30, the choice stops mattering: fusion reaches \frBig\% with $V$ trained and \frBigFz\% with $V$ frozen, and beats the average of all weights in both cases ($\frBigVsWAvgCI$ and $\frBigFzVsWAvgCI$). The lead over full weight averaging is therefore fragile with 30 outputs and clearer with 300. We ran this check last, on seeds we had already used.
+\textbf{Does the student's own meaningless layer matter?} On the same 30 seeds, freezing $V$ at $V_0$ lowers fusion to \frFzCI\%. It still beats the average of the bodies ($\frFzVsBAvgCI$) but no longer the average of all weights ($\frFzVsWAvgCI$). With 300 meaningless outputs instead of 30, the choice stops mattering: fusion reaches \frBig\% with $V$ trained and \frBigFz\% with $V$ frozen, and beats the average of all weights in both cases ($\frBigVsWAvgCI$ and $\frBigFzVsWAvgCI$). The lead over full weight averaging is therefore fragile with 30 outputs and clearer with 300. We designed this check after seeing the earlier results and ran it on seeds we had already used.
 
 \subsection{Where the accuracy goes}\label{sec:loss}
 Equation~\ref{eq:target} predicts that the student approaches the ensemble read by $W_0$. That ensemble reaches \eInit\%, and the student stays \eVsFus{} points below it. Across seeds, the student's accuracy correlates with this ensemble ($r=\corrEns$) much more than with the average of all weights ($r=\corrAvg$). Figure~\ref{fig:breakdown} uses this to divide the loss.
 
-\begin{figure}[t]\centering\includegraphics[width=.8\linewidth]{breakdown}
+\begin{figure}[t]\centering\includegraphics[width=.68\linewidth]{breakdown}
 \caption{From one full teacher to the fused student (30 seeds). Orange shows the accuracy lost at each step.}\label{fig:breakdown}\end{figure}
 
 \begin{itemize}
@@ -113,18 +108,18 @@ The first two shares depend on the order. If we first give the full teacher the 
 
 \textbf{The student knows both halves but cannot choose between them.} When told which half a digit belongs to, it is right \cHalfFus\% of the time. In Figure~\ref{fig:look} (left), \cross\% of its mistakes cross the boundary between the teachers. No teacher ever saw, for example, a 4 and a 9 together.
 
-\begin{figure}[t]\centering\includegraphics[width=.9\linewidth]{lookalikes}
+\begin{figure}[t]\centering\includegraphics[width=.76\linewidth]{lookalikes}
 \caption{Left: mistakes of the fused student, pooled over 30 seeds. Orange lines separate the teachers' digits. Right: accuracy for three ways of dividing the digits (10 seeds).}\label{fig:look}\end{figure}
 
 \textbf{Two attempted repairs failed.} First, if one half were simply favoured, a single number added to the outputs for 5--9 would fix it. Fitted on labelled validation images, it raises accuracy only from \repNone\% to \repLabelled\%. Second, we gave the look-alikes 3, 4, 5, 8 and 9 to one teacher. Fusion did not improve ($\spTogVsCI$ points against the default split). Dividing the digits into even and odd was worse ($\spEvenVsCI$). In every case the student was about 94\% correct once told the right group. The division therefore matters somewhat, but the choice between the groups remains the bottleneck.
 
 \subsection{Controlled experiments}\label{sec:sweeps}
-\begin{figure}[t]\centering\includegraphics[width=.92\linewidth]{sweeps}
+\begin{figure}[t]\centering\includegraphics[width=.72\linewidth]{sweeps}
 \caption{Accuracy against the number of meaningless outputs (left) and network width (right). Mean and 95\% interval over 5 seeds.}\label{fig:sweeps}\end{figure}
 
 \textbf{Number of meaningless outputs.} Fusion rises from \auxOne\% with one output to \auxTen\% with ten and \auxThirty\% with thirty, and we see no further gain at 100 (Figure~\ref{fig:sweeps}, left). This roughly agrees with the plateau in~\cite{li}. A small gain remains, however: on 30 seeds, 300 outputs beat 30 by $\frBigVsFusCI$ points.
 
-\textbf{Width.} We expected wide networks to behave like the weight average, because their weights move relatively less during training. Up to 512 units, all methods improve with width, and at 512 they are within about 4 points of each other. At 1,024 units the students fall behind (\wdFXL\% for fusion). Training them four times longer (4 seeds) raised fusion to \budF\%, still below the weight average (\budW\%), and their error on static stayed far above that of narrower students. We tuned the students only at width 256, so this may be an optimization problem. Brockers et al.~\cite{brockers} also find that overly wide students do worse. We draw no conclusion about very wide networks.
+\textbf{Width.} All methods improve with width up to 512 units. At 1,024 units the students fall behind the weight average, even with four times more training. We draw no conclusion about very wide networks (Appendix~\ref{sec:app}).
 
 \textbf{Kind of static.} We hoped that more digit-like static would help. It did the opposite (10 seeds): uniform \stUniform\%, Gaussian \stGaussian\%, blurry \stBlurry\%, and random pen strokes \stStrokes\%. Choosing the static on which the teachers disagree most changed nothing (\stDisagree\%). Real digits gave \mReal\%. That student copied its target almost perfectly on digits (over 99\% of the requested change) but not on static (\fitSReal\%), so it matched the outputs without acquiring the teachers' features. This supports the explanation in~\cite{li} that narrow inputs constrain too few directions of the network.
 
@@ -135,7 +130,7 @@ The first two shares depend on the order. If we first give the full teacher the 
 
 \textbf{Teaching and unteaching a trained network.} We asked teacher A to add the skill of B, and a full teacher to remove it, by adding or subtracting B's change to the target (Figure~\ref{fig:fail}, middle and right). Editing weights at full strength lowers accuracy on 5--9 to \unUnteachWHi\%, but also damages 0--4 (\unUnteachWLo\%). Through static, accuracy on 5--9 stays at \unUnteachSHi\%, although the student's meaningless outputs made \fitSUnt\% of the requested change. Adding the skill looks weak too (\unTeachSHi\%), but given the correct half, accuracy reaches \unTeachSHg\%, up from \mHalfTA\% for teacher A. The skill arrives, and the untrained choice between halves hides it.
 
-\textbf{Why does unteaching fail?} The target itself is not the problem. A student that matched it in every feature would score only \fgTargetHi\% on 5--9 and keep \fgTargetLo\% on 0--4. We suspected two ways to match the meaningless outputs without changing the relevant features: the student can move its own $V$, and 30 outputs constrain only 30 of the 256 feature directions. Table~\ref{tab:forget} tests both. Removing either one alone lowers accuracy on 5--9 by at most about six points. Removing both lowers accuracy on 5--9 to \fgBigFzHi\% and leaves 0--4 intact, whereas editing weights damages 0--4. The last two columns show why the first number was misleading: the original student makes \fgBaseFit\% of the requested change in its meaningless outputs, but none of it in its digit outputs. Forgetting is still far from complete, and the seeds vary widely.
+\textbf{Why does unteaching fail?} The target itself is not the problem. A student that matched it in every feature would score only \fgTargetHi\% on 5--9 and keep \fgTargetLo\% on 0--4. We suspected two ways to match the meaningless outputs without changing the relevant features: the student can move its own $V$, and 30 outputs constrain only 30 of the 256 feature directions. Table~\ref{tab:forget} tests both. Removing either one alone lowers accuracy on 5--9 by at most about six points. Removing both lowers accuracy on 5--9 to \fgBigFzHi\% and leaves 0--4 almost intact. This is not evidence that static forgets more cleanly than editing weights: at half strength, editing lowers 5--9 to \unHalfHi\% and also keeps 0--4 at \unHalfLo\%. The last two columns show why the first number was misleading: the original student makes \fgBaseFit\% of the requested change in its meaningless outputs, but none of it in its digit outputs. Forgetting is still far from complete, and the seeds vary widely.
 
 \begin{table}[t]\centering\small
 \begin{tabular}{lcccc}\toprule
@@ -150,7 +145,7 @@ Perfect imitation of the target & $\fgTargetHiCI$ & $\fgTargetLoCI$ & 100 & 100\
 \caption{Removing digits 5--9 from a full teacher through static, at full strength. Lower accuracy on 5--9 is the goal. The requested change is measured on validation digits; a negative share means moving away from the target.}\label{tab:forget}\end{table}
 
 \begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{failures}
+\includegraphics[width=.78\linewidth]{failures}
 \caption{Left: how often 8s are called 3 when one teacher lies. Middle and right: adding digits 5--9 to teacher A, and removing them from a full teacher. Mean and 95\% interval over 5 seeds.}\label{fig:fail}\end{figure}
 
 \subsection{A second dataset}\label{sec:fashion}
@@ -167,30 +162,45 @@ Unteach 5--9: 30 outputs, $V$ trained & $\faFgCI$ & $\faFgLoCI$ & $\faFgHiCI$ & 
 Unteach 5--9: 300 outputs, $V$ frozen & $\faFgBigCI$ & $\faFgBigLoCI$ & $\faFgBigHiCI$ & $\faFgBigHgCI$\\\bottomrule
 \end{tabular}
 \caption{Test accuracy (\%) on Fashion-MNIST. Teacher A learns classes 0--4 and teacher B 5--9.}\label{tab:fashion}\end{table}
-We repeated the key comparisons on Fashion-MNIST~\cite{fashion}, ten kinds of clothing, with every setting unchanged (Table~\ref{tab:fashion}). \textbf{What holds:} a single teacher's skill passes through static (\faSFull\% against \faFull\%). Fusion beats the average of the bodies ($\faFusVsBAvgCI$) and of all weights ($\faFusVsWAvgCI$, \faFusVsWAvgWins{} seeds). Unteaching fails in the original setup and partly works with 300 outputs and a frozen $V$.
+We repeated the key comparisons on Fashion-MNIST~\cite{fashion}, ten kinds of clothing, with every setting unchanged (Table~\ref{tab:fashion}). \textbf{What holds:} a single teacher's skill passes through static (\faSFull\% against \faFull\%). Fusion beats the average of the bodies ($\faFusVsBAvgCI$) and of all weights ($\faFusVsWAvgCI$, \faFusVsWAvgWins{} seeds). Unteaching fails in the original setup and partly works with 300 outputs and a frozen $V$, although classes 0--4 also lose about 4 points. Here the target itself is destructive: perfect imitation would leave only \faTargetLo\% on 0--4.
 
-\textbf{What does not:} fusion reaches only \faFus\%, about 12 points above teacher B alone (\faTB\%). The student labels most of classes 0--4 as classes of teacher B. Given the correct half it reaches \faFusHg\%, so both skills arrive, but the choice between them is much worse than on MNIST. The weight average and the ensemble fail in the same way, so the problem lies in combining these two teachers and not in the static. More outputs do not help (\faBig\%). The student also scores slightly above the ensemble ($\faFusVsEnsCI$), so the ensemble is a reference point and not a strict upper limit.
+\textbf{What does not:} fusion reaches only \faFus\%, about 12 points above teacher B alone (\faTB\%). The student labels most of classes 0--4 as classes of teacher B. Given the correct half it reaches \faFusHg\%, so both skills arrive, but the choice between them is much worse than on MNIST. The weight average and the ensemble fail in the same way, which suggests that the problem lies in combining these two teachers and not in the static. More outputs do not help (\faBig\%). The student also scores slightly above the ensemble ($\faFusVsEnsCI$), so the ensemble is a reference point and not a strict upper limit.
+
+\subsection{Teachers that know their limits}\label{sec:modest}
+\begin{figure}[t]\centering\includegraphics[width=.8\linewidth]{modest}
+\caption{Accuracy when each teacher also sees some images of the other half, labelled only ``not mine''. ``Usual'' teachers are those of all earlier sections. Mean and 95\% interval over 10 fresh seeds.}\label{fig:modest}\end{figure}
+So far the student learned both halves but could not choose between them. Our explanation was that no teacher ever learned what it does \emph{not} know. If so, teaching them this should help the student, still only through static. We add a constant output of 0 that stands for ``not mine'', and show each teacher a random share of the other half with only this label. It is never told which foreign class it sees. The student is trained exactly as before and still sees only static. We piloted this on one separate seed.
+
+\textbf{Very little is enough.} With 1\% of the other half, about 250 images per teacher, fusion improves by $\moOneVsCI$ points on MNIST and $\mfOneVsCI$ on Fashion-MNIST, in every one of the 10 fresh seeds on both (Figure~\ref{fig:modest}). Two controls rule out simpler causes: the changed loss without foreign images ($\moZeroVsCI$ and $\mfZeroVsCI$) and training the usual teachers twice as long ($\moLongVsCI$ and $\mfLongVsCI$) do not help.
+
+\textbf{More is not always better.} On MNIST, showing the whole other half does not help fusion ($\moAllVsCI$), although the ensemble stays at \moAllEns\%. The student then loses skill even within the correct half (\moAllHg\% against \moDefHg\%), so its target seems harder to imitate through static. On Fashion-MNIST, fusion no longer clearly beats the average of all weights from 10\% on ($\mfTenVsWCI$). These teachers also no longer know \emph{only} their own half, so this is a remedy and not a like-for-like comparison with the earlier sections.
 
 \section{Discussion}
-\textbf{Hypotheses and outcomes.} We expected that skills would fuse (confirmed), that the student might be the weight average in disguise (rejected), that more meaningless outputs would help (confirmed, with small gains beyond 30), that wider networks would approach the weight average (unresolved), that digit-like static would help (rejected), that giving look-alike digits to one teacher would help (not supported), and that a skill could be subtracted through static (only in part, and only with 300 outputs and a frozen $V$).
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llr@{}}\toprule
+We expected that\ldots & Outcome & Section\\\midrule
+skills fuse through static & confirmed & \ref{sec:main}\\
+the student is the weight average in disguise & rejected & \ref{sec:confirm}\\
+more meaningless outputs help & confirmed, small gains beyond 30 & \ref{sec:sweeps}\\
+wider networks approach the weight average & unresolved & \ref{sec:sweeps}\\
+digit-like static helps & rejected & \ref{sec:sweeps}\\
+giving look-alike digits to one teacher helps & not supported & \ref{sec:loss}\\
+a skill can be subtracted through static & only in part, with 300 outputs and frozen $V$ & \ref{sec:fail}\\
+teachers that recognise foreign classes help & confirmed for small shares & \ref{sec:modest}\\\bottomrule
+\end{tabular}
+\caption{Our hypotheses and what the experiments showed.}\label{tab:hyp}\end{table}
+\textbf{Hypotheses and outcomes.} Table~\ref{tab:hyp} compares our expectations with the results.
 
-\textbf{Implications.} Skills from several sources can combine in one model through data that looks like noise, so checking each source alone may not reveal what a student ends up knowing. The experiment with the lying teacher suggests that mixing sources offers some protection, but only while the bad source is a minority.
+\textbf{Implications.} Skills from several sources can combine in one model through data that looks like noise, so checking each source alone may not reveal what a student ends up knowing. The experiment with the lying teacher suggests that mixing sources offers some protection, but only while the bad source is a minority. Sources that should be combined work better if each can signal what it does not know.
 
-\textbf{Limitations.}
-\begin{itemize}
-\item We study one small MLP on two simple image datasets. Larger models and harder tasks may behave differently.
-\item All networks share a random start. This fits fine-tuned copies of one base model.
-\item Accuracy varies strongly between seeds, and the sweeps use only 5.
-\item The division of the loss depends on the order of the steps. Teachers A and B also train for half as many steps as the full teacher.
-\item The follow-ups were designed after we had seen the first test results. Only the main comparison was repeated on fresh seeds. The experiments with a frozen $V$ came last.
-\end{itemize}
+\textbf{Limitations.} We study one small MLP on two simple image datasets, and larger models may differ. All networks share a random start, as fine-tuned copies of one base model would. Accuracy varies strongly between seeds, and the sweeps use only 5. The division of the loss depends on the order of the steps, and teachers A and B train for half as many steps as the full teacher. The follow-ups were designed after we had seen the first test results, and only the main comparison was repeated on fresh seeds.
 
-\textbf{Lessons learned.} Our 10-seed lead over weight averaging shrank when we repeated it. The most useful comparison, the average of the bodies, was missing at first and changed our interpretation. Writing down the student's target (Equation~\ref{eq:target}) explained more than any sweep did. It also showed that a good fit on the training signal can hide that the student has not changed where it matters.
+\textbf{Lessons learned.} Our 10-seed lead over weight averaging shrank when we repeated it. The most useful comparison, the average of the bodies, was missing at first and changed our interpretation. Writing down the student's target (Equation~\ref{eq:target}) explained more than any sweep did, and testing our explanation of the errors led to the largest improvement. A good fit on the training signal can also hide that the student has not changed where it matters.
 
 \section*{Contributions and acknowledgements}
-\todo{For each member, one sentence on what they did: for example experiments, analysis, literature or writing.}
+Both members chose the project idea together. \textbf{Shubham Tanwar} led the first half: the initial code, the main experiments, the sweeps, the first follow-ups and the first version of this report. \textbf{Buddhsen Tripathi} led the second half: the review of that version, the experiments with a frozen meaningless layer, the explanation of why unteaching fails, the reversed loss breakdown, the Fashion-MNIST experiments, the ``not mine'' teachers and the revision of the report.
 
-We used Claude, an AI assistant by Anthropic, to develop the project idea, write the code, run the follow-up experiments and draft this report. \todo{Confirm before submitting: we reviewed the code, checked the results and take responsibility for them.}
+Both halves relied heavily on Claude, an AI assistant by Anthropic. We used it to develop the project idea, write the code, design and run the follow-up experiments, check the results, and draft and revise this report. We reviewed the code, checked the results and take responsibility for them.
 
 \footnotesize
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
@@ -206,4 +216,27 @@ We used Claude, an AI assistant by Anthropic, to develop the project idea, write
 \bibitem{mnist} Y.~LeCun, L.~Bottou, Y.~Bengio, P.~Haffner. Gradient-based learning applied to document recognition. Proceedings of the IEEE, 1998.
 \bibitem{fashion} H.~Xiao, K.~Rasul, R.~Vollgraf. Fashion-MNIST: A novel image dataset for benchmarking machine learning algorithms. arXiv:1708.07747, 2017.
 \end{thebibliography}
+
+\clearpage\normalsize\appendix
+\section{Supplementary results}\label{sec:app}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lll@{}}\toprule
+Setting & Teachers & Students\\\midrule
+Training images & own half of MNIST & uniform static in $[-1,1]$\\
+Loss & cross-entropy, own classes only & mean squared error, meaningless outputs\\
+Trained parts & body, digit layer & body, own meaningless layer\\
+Optimizer & Adam, $10^{-3}$ & Adam, $10^{-3}$, cosine decay\\
+Length & 5 epochs, batch size 256 & 3,000 steps, batch size 256\\\midrule
+Planned runs & \multicolumn{2}{l}{7 experiments, 45 files, seeds 0--9, Tesla T4, PyTorch 2.14.1}\\
+Follow-up runs & \multicolumn{2}{l}{12 experiments, 184 files, seeds 0--49, x86 CPU, PyTorch 2.16.0}\\\bottomrule
+\end{tabular}
+\caption{Settings and recorded runs. The repository stores each run with its settings, hardware and time, a SHA-256 manifest, and a script that checks the numbers in this report against the raw results.}\label{tab:settings}\end{table}
+\textbf{Width.} We expected wide networks to behave like the weight average, because their weights move relatively less during training. Up to 512 units, all methods improve with width, and at 512 they are within about 4 points of each other. At 1,024 units the students fall behind (\wdFXL\% for fusion). Training them four times longer (4 seeds) raised fusion to \budF\%, still below the weight average (\budW\%), although its error on static fell to the level of narrower students. The student of the average did stay far less precise than its narrower versions. We tuned the students only at width 256, so optimization may be part of the problem. Brockers et al.~\cite{brockers} also find that overly wide students do worse. We draw no conclusion about very wide networks.
+
+\begin{figure}[h]\centering\includegraphics[width=.86\linewidth]{path}
+\caption{Left: the fused student's body weights, projected onto the plane of the two teachers (mean and 10 seeds). Right: validation accuracy and the share of the movement outside that plane.}\label{fig:path}\end{figure}
+
+\begin{figure}[h]\centering\includegraphics[width=.8\linewidth]{confirm}
+\caption{Paired differences on 30 fresh seeds. Grey dots are seeds; blue shows the mean and 95\% interval.}\label{fig:confirm}\end{figure}
+
 \end{document}
