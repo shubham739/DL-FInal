@@ -356,8 +356,8 @@ should help. Each teacher sees a share of the other half, labelled only "not min
 
 ## Acknowledgements
 
-Claude, an AI assistant by Anthropic, helped develop the project idea, write the code, design and
-run the follow-up experiments, check the results and draft the report. The one-teacher effect is
+Claude by Anthropic was used to implement the hypotheses and write the code, for the follow-up
+experiments, and for drafting and writing the report. The one-teacher effect is
 from Cloud et al., *Subliminal Learning* (arXiv:2507.14805). MNIST is by LeCun et al. and
 Fashion-MNIST by Xiao et al.
 
