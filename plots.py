@@ -243,7 +243,8 @@ def summary(df, path):
                 "static": ["kind"], "unteach": ["task", "alpha"], "match": ["shared"],
                 "confirm": [], "ensemble": [], "split": ["split"], "repair": ["repair"],
                 "budget": ["width", "steps"], "fit": [], "order": [],
-                "frozen": ["n_aux", "freeze_aux"], "forget": ["n_aux", "freeze_aux"]}
+                "frozen": ["n_aux", "freeze_aux"], "forget": ["n_aux", "freeze_aux"],
+                "fashion": ["n_aux", "freeze_aux"]}
     cols = ["test_acc", "test_acc_0_4", "test_acc_5_9", "test_acc_half_given"]
     for exp, keys in settings.items():
         d = df[df.experiment == exp]

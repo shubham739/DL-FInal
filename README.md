@@ -4,7 +4,7 @@ Two teacher networks each learn half of the MNIST digits. A student never sees a
 label: it only copies the teachers' *meaningless* (never trained) outputs on random static.
 Does it learn all ten digits? If something is lost on the way, where is it lost?
 
-**Team:** _add names_  |  **Report:** [`report/report.pdf`](report/report.pdf)
+**Team:** Shubham Tanwar, Buddhsen Tripathi  |  **Report:** [`report/report.pdf`](report/report.pdf)
 
 ![Where the accuracy goes](figures/breakdown.png)
 
@@ -56,6 +56,7 @@ Follow-ups, designed after seeing the first results:
 | `frozen` | Does fusion depend on the student training its own meaningless layer? | 30 (10–39) |
 | `forget` | Why does removing a skill through static fail? | 5 |
 | `order` | Does the loss breakdown depend on the order of its steps? | 30 (10–39) |
+| `fashion` | Do the main results hold on Fashion-MNIST, with unchanged settings? | 10 |
 
 ## Method
 
@@ -71,8 +72,8 @@ Follow-ups, designed after seeing the first results:
 - **Data:** 50,000 training, 10,000 validation and 10,000 test images. Settings were chosen on
   validation data with seeds 100–101 (`tune.py`, `results/tuning.json`), which are not reported.
 - **Hardware:** the first seven experiments ran on a Colab T4 GPU in about 35 minutes. The
-  first six follow-ups ran on two CPU cores in roughly an hour and a half, and `frozen`, `forget`
-  and `order` on four CPU cores in about 15 minutes. Random draws differ between devices, so CPU
+  first six follow-ups ran on two CPU cores in roughly an hour and a half, and `frozen`, `forget`,
+  `order` and `fashion` on four CPU cores in about 20 minutes. Random draws differ between devices, so CPU
   and GPU runs of the same seed are not identical.
 - **Repeats:** within a seed all arms share the initial weights and teachers, so differences are
   paired. Intervals are 95% t-intervals over seeds.
@@ -89,4 +90,4 @@ file records its settings, hardware, PyTorch version and run time.
 
 The project idea, code, follow-up runs and report draft were developed with Claude, an AI
 assistant by Anthropic. The one-teacher effect is from Cloud et al., *Subliminal Learning* (arXiv:2507.14805).
-MNIST is by LeCun et al.
+MNIST is by LeCun et al., Fashion-MNIST by Xiao et al.

@@ -227,6 +227,23 @@ Mean ± 95% interval over seeds, in %.
 | static | 300.0 | False | 96.0 ± 0.8 | 97.5 ± 0.7 | 94.4 ± 1.9 | 98.1 ± 0.5 | 91.0 ± 1.3 | 17.0 ± 2.8 |
 | static | 300.0 | True | 80.6 ± 4.9 | 97.5 ± 1.3 | 62.8 ± 10.4 | 92.5 ± 1.9 | 74.4 ± 1.2 | 76.3 ± 4.1 |
 
+## fashion (10 seeds)
+
+| arm | n_aux | freeze_aux | acc | acc_0_4 | acc_5_9 | acc_half_given |
+|---|---|---|---|---|---|---|
+| teacher_full | nan | nan | 86.9 ± 0.2 | 86.3 ± 0.8 | 87.4 ± 1.0 | 92.3 ± 0.2 |
+| teacher_a | nan | nan | 44.7 ± 0.2 | 89.3 ± 0.4 | 0.1 ± 0.1 | 55.1 ± 1.8 |
+| teacher_b | nan | nan | 47.7 ± 0.2 | 0.0 ± 0.0 | 95.3 ± 0.3 | 57.6 ± 1.3 |
+| student_full | nan | nan | 85.4 ± 0.6 | 87.0 ± 0.6 | 83.7 ± 1.4 | 91.3 ± 0.5 |
+| weight_average | nan | nan | 55.3 ± 2.0 | 20.7 ± 4.3 | 90.0 ± 2.6 | 87.1 ± 1.7 |
+| body_average | nan | nan | 53.6 ± 2.8 | 19.0 ± 5.6 | 88.1 ± 4.0 | 84.9 ± 2.6 |
+| ensemble_initial_head | nan | nan | 56.6 ± 2.8 | 20.3 ± 4.9 | 93.0 ± 2.4 | 88.3 ± 2.0 |
+| forget_target | nan | nan | 36.9 ± 5.1 | 58.7 ± 5.1 | 15.1 ± 6.2 | 49.7 ± 4.5 |
+| fusion | 30.0 | nan | 59.2 ± 3.1 | 28.6 ± 6.4 | 89.9 ± 3.5 | 86.3 ± 2.9 |
+| forget | 30.0 | False | 85.2 ± 0.4 | 87.3 ± 0.9 | 83.1 ± 1.1 | 91.8 ± 0.4 |
+| fusion | 300.0 | nan | 58.3 ± 2.8 | 25.5 ± 4.7 | 91.0 ± 3.0 | 85.8 ± 2.8 |
+| forget | 300.0 | True | 73.1 ± 2.0 | 83.2 ± 2.3 | 62.9 ± 4.0 | 80.2 ± 2.4 |
+
 ## Paired differences in test accuracy (percentage points)
 
 - [main] weight_average − body_average: +3.7 ± 1.3 (higher in 10 of 10 seeds)

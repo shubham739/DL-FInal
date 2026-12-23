@@ -117,6 +117,20 @@ for n, freeze, name in ((30, False, "Base"), (30, True, "Fz"), (300, False, "Big
                    ("fit_digit_outputs", "Out")):
         put(f"fg{name}{c}", "forget", "static", col, digits=0 if c in ("Fit", "Out") else 1,
             n_aux=n, freeze_aux=freeze)
+for short, arm, where in (
+        ("Full", "teacher_full", {}), ("TA", "teacher_a", {}), ("TB", "teacher_b", {}),
+        ("SFull", "student_full", {}), ("WAvg", "weight_average", {}),
+        ("BAvg", "body_average", {}), ("Ens", "ensemble_initial_head", {}),
+        ("Fus", "fusion", {"n_aux": 30}), ("Big", "fusion", {"n_aux": 300}),
+        ("Target", "forget_target", {}), ("Fg", "forget", {"n_aux": 30}),
+        ("FgBig", "forget", {"n_aux": 300})):
+    for col, c in (("test_acc", ""), ("test_acc_0_4", "Lo"), ("test_acc_5_9", "Hi"),
+                   ("test_acc_half_given", "Hg")):
+        put(f"fa{short}{c}", "fashion", arm, col, **where)
+for short, n in (("Fus", 30), ("Big", 300)):
+    for other, arm in (("WAvg", "weight_average"), ("BAvg", "body_average"),
+                       ("Ens", "ensemble_initial_head")):
+        diff(f"fa{short}Vs{other}", pick("fashion", "fusion", n_aux=n), pick("fashion", arm))
 Path(__file__).with_name("numbers.tex").write_text(
     "".join(f"\\newcommand{{\\{k}}}{{\\ensuremath{{{v}}}}}\n" if "of" not in v
             else f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in out.items()))
